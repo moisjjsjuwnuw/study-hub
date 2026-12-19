@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Desk</title>
+<script>try{var _s=JSON.parse(localStorage.getItem("lateDesk.v1")||"{}");if(_s.theme==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<style>
+:root{
+  --bg:#0a0a0c;
+  --card:#161618;
+  --card-2:#1e1e21;
+  --hair:rgba(255,255,255,.08);
+  --hair-2:rgba(255,255,255,.14);
+  --text:#f5f5f7;
+  --muted:#86868b;
+  --accent:#5e9e85;
+  --accent-hi:color-mix(in srgb,var(--accent) 80%,#fff);
+  --accent-text:var(--accent-hi);
+  --hover:#2a2a2e;
+  --fill:rgba(255,255,255,.05);
+  --seg-on:#3a3a3e;
+  --accent-ink:#07120d;
+  --warm:#c8a165;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#e5e5ea;--card:#efeeea;--card-2:#e4e3df;
+  --hair:rgba(0,0,0,.09);--hair-2:rgba(0,0,0,.17);
+  --text:#1d1d1f;--muted:#66666c;--warm:#a5722a;
+  --hover:#dad9d5;--fill:rgba(0,0,0,.05);--seg-on:#f6f5f2;
+  --accent-hi:color-mix(in srgb,var(--accent) 88%,#fff);
+  --accent-text:color-mix(in srgb,var(--accent) 60%,#000);
+}
+body{
+  margin:0;background:var(--bg);
+  color:var(--text);font-family:var(--font);font-size:15px;line-height:1.5;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 24px 72px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+h1{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;margin:0}
+h2{font-size:1.05rem;font-weight:600;letter-spacing:-.02em;margin:0}
+.pill-stat{
+  background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:7px 16px;
+  color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;
+}
+.pill-stat b{color:var(--text);font-weight:600;margin-right:4px}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s12{grid-column:span 12}
+@media(max-width:1000px){.s3,.s4{grid-column:span 6}.s5,.s7{grid-column:span 12}}
+@media(max-width:640px){.s3,.s4{grid-column:span 12}}
+
+.tile{
+  background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.sub{color:var(--muted);font-size:.85rem}
+
+button{
+  font:inherit;font-size:.92rem;font-weight:500;color:var(--text);background:var(--card-2);
+  border:1px solid var(--hair);border-radius:999px;padding:8px 18px;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s,transform .12s;
+}
+button:hover{background:var(--hover);border-color:var(--hair-2)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.primary:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+button.warm{color:var(--warm);border-color:rgba(200,161,101,.35)}
+button.warm:hover{background:rgba(200,161,101,.1);border-color:var(--warm)}
+button.sm{padding:5px 12px;font-size:.82rem}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
+
+input[type=text],textarea{
+  width:100%;font:inherit;color:var(--text);background:var(--fill);
+  border:1px solid var(--hair);border-radius:12px;padding:11px 14px;transition:border-color .18s,background .18s;
+}
+input[type=text]::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--card-2)}
+
+/* goal */
+.goal label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.goal input{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;padding:14px 16px;background:transparent;border-color:var(--hair-2)}
+
+/* banner */
+.banner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px}
+.banner p{margin:0;font-size:1.08rem;letter-spacing:-.01em;transition:opacity .4s}
+.banner p.fade{opacity:0}
+
+/* timer */
+.seg{display:inline-flex;background:var(--fill);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:none;background:transparent;padding:6px 14px;color:var(--muted)}
+.seg button:hover{background:var(--fill)}
+.seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--text)}
+.timer-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.dial{position:relative;width:230px;height:230px;margin:0 auto 20px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .track{fill:none;stroke:var(--hair);stroke-width:7}
+.dial .bar{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .3s}
+.dial.break .bar{stroke:var(--warm)}
+.dial.running::after{content:"";position:absolute;inset:16px;border-radius:50%;box-shadow:0 0 56px color-mix(in srgb,var(--accent) 22%,transparent);animation:breathe 6s ease-in-out infinite;pointer-events:none}
+.dial.break.running::after{box-shadow:0 0 56px rgba(200,161,101,.14)}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
+.readout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time{font-size:3.7rem;font-weight:200;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mode-label{color:var(--muted);font-size:.85rem;margin-top:8px}
+.controls{display:flex;gap:10px;justify-content:center}
+.nudge{min-height:3.4em;text-align:center;color:var(--muted);font-size:.9rem;margin:16px 0 0}
+.nudge .row{display:flex;gap:8px;justify-content:center;margin-top:10px}
+
+/* flashcards */
+.deck-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.stage{perspective:1400px;margin-bottom:14px}
+.flip{
+  position:relative;display:block;width:100%;height:230px;padding:0;border:none;background:none;border-radius:20px;
+  transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1);cursor:pointer;text-align:center;
+}
+.flip:hover{background:none}
+.flip:active{transform:none}
+.flip.flipped{transform:rotateY(180deg)}
+.flip.flipped:active{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:26px 30px;border-radius:20px;border:1px solid var(--hair-2);background:var(--card-2);
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;
+}
+.face.back{transform:rotateY(180deg);background:color-mix(in srgb,var(--accent) 14%,var(--card-2));border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.face .tag{color:var(--muted);font-size:.78rem}
+.face.back .tag{color:var(--accent-text)}
+.face .body{font-size:1.3rem;font-weight:600;letter-spacing:-.02em;line-height:1.35;max-height:150px;overflow-y:auto;word-break:break-word;white-space:pre-wrap}
+.face.back .body{font-weight:500;font-size:1.15rem}
+.dot{position:absolute;top:16px;right:18px;width:9px;height:9px;border-radius:50%;background:transparent}
+.dot.got{background:var(--accent)}
+.dot.review{background:var(--warm)}
+.deck-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.deck-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding-top:16px;border-top:1px solid var(--hair)}
+.deck-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+@media(max-width:640px){.deck-add{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}}
+
+/* tasks */
+.add{display:flex;gap:8px;margin-bottom:12px}
+.add button{white-space:nowrap}
+ul.tasks{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto}
+.tasks li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--hair)}
+.tasks li:last-child{border-bottom:none}
+.tick{flex:none;width:24px;height:24px;border-radius:50%;padding:0;border:1.5px solid var(--muted);background:transparent;display:flex;align-items:center;justify-content:center}
+.tick:hover{border-color:var(--accent);background:transparent}
+.tick svg{width:13px;height:13px;stroke:var(--accent-ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s .05s}
+.done .tick{background:var(--accent);border-color:var(--accent);animation:pop .35s}
+.done .tick svg{stroke-dashoffset:0}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.tasks .txt{flex:1;transition:color .3s;word-break:break-word}
+.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.del{flex:none;border:none;background:none;color:var(--muted);padding:2px 8px;font-size:1.25rem;line-height:1}
+.del:hover{color:var(--text);background:none}
+.task-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:.85rem}
+.empty{color:var(--muted);padding:12px 2px;font-size:.9rem}
+
+/* ambience */
+.amb{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.amb button{width:100%;text-align:left;border-radius:14px;padding:12px 16px}
+.amb button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent-text)}
+.vol{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}
+.vol input{flex:1;accent-color:var(--accent)}
+
+/* notes */
+textarea{min-height:210px;resize:vertical;line-height:1.6}
+.saved{color:var(--muted);font-size:.82rem;margin-top:8px;height:1.2em}
+
+/* header */
+header{flex-wrap:wrap}
+.brand .sub{margin-top:4px}
+.head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.daily{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:4px 16px 4px 5px;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.daily svg{width:30px;height:30px;transform:rotate(-90deg)}
+.daily .rt{fill:none;stroke:var(--hair-2);stroke-width:3.5}
+.daily .rb{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .7s ease}
+.daily b{color:var(--text);font-weight:600}
+button.icon{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1}
+input[type=number]{width:100%;font:inherit;color:var(--text);background:var(--fill);border:1px solid var(--hair);border-radius:12px;padding:8px 12px}
+input[type=number]:focus{outline:none;border-color:var(--accent);background:var(--card-2)}
+
+/* settings popover */
+.pop-wrap{position:relative}
+.popover{position:absolute;right:0;top:calc(100% + 10px);width:340px;max-width:calc(100vw - 32px);z-index:30;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--hair-2);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.popover[hidden]{display:none}
+.set-row{margin-bottom:18px}
+.set-row:last-child{margin-bottom:0}
+.set-label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sw{width:100%;aspect-ratio:1;border-radius:50%;padding:0;border:none;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sw:hover{background:var(--c);transform:scale(1.06)}
+.sw[aria-pressed="true"]{outline:2px solid var(--text);outline-offset:3px}
+.timer-set{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timer-set label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.presets button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* welcome modal */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}
+.scrim[hidden]{display:none}
+.modal{width:100%;max-width:470px;background:var(--card);border:1px solid var(--hair-2);border-radius:24px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.5);max-height:calc(100vh - 40px);overflow-y:auto}
+.modal h2{font-size:1.5rem;margin:0 0 6px}
+.modal .lead{color:var(--muted);margin:0 0 22px}
+.field{margin-bottom:20px}
+.field>label,.field>.lbl{display:block;font-size:.88rem;font-weight:500;margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.custom-min{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.88rem}
+.custom-min input{width:110px}
+.calc{color:var(--muted);font-size:.85rem;margin-top:10px;min-height:1.3em}
+.modal-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px}
+
+/* quote bar */
+.quotebar{position:relative;overflow:hidden;flex-wrap:wrap}
+.quotebar::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 62%)}
+:root[data-theme="light"] .quotebar::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent 62%)}
+.quotebar:hover::before{opacity:1}
+.qbody{flex:1;min-width:240px;position:relative;transition:opacity .45s ease,transform .45s ease}
+.qbody.fade{opacity:0;transform:translateY(6px)}
+.qtext{font-size:1.12rem}
+.qby{display:block;margin-top:6px;color:var(--muted);font-size:.85rem}
+.qactions{display:flex;gap:8px;align-items:center;position:relative}
+.qedit{flex-basis:100%;position:relative;border-top:1px solid var(--hair);padding-top:14px}
+.qedit[hidden]{display:none}
+.qedit .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qedit label{display:block;margin-bottom:6px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <h1 id="greeting">Late Desk</h1>
+      <div class="sub" id="topicLine"></div>
+    </div>
+    <div class="head-right">
+      <div class="pill-stat"><b id="sessionCount">0</b>sessions</div>
+      <div class="daily" id="daily" role="img" aria-label="Daily study progress">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><circle class="rt" cx="15" cy="15" r="12"/><circle class="rb" id="dailyRing" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="75.4"/></svg>
+        <span id="dailyText"></span>
+      </div>
+      <button type="button" id="personalize">Personalize</button>
+      <div class="pop-wrap">
+        <button type="button" class="icon" id="gear" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" title="Settings">&#9881;</button>
+        <div class="popover" id="pop" role="dialog" aria-label="Settings" hidden>
+          <div class="set-row">
+            <span class="set-label">Appearance</span>
+            <div class="seg" role="group" aria-label="Appearance">
+              <button type="button" data-theme-btn="dark" aria-pressed="true">Dark</button>
+              <button type="button" data-theme-btn="light" aria-pressed="false">Soft light</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <span class="set-label">Accent color: <span id="accentName"></span></span>
+            <div class="swatches" id="swatches"></div>
+          </div>
+          <div class="set-row">
+            <span class="set-label">Timers (minutes)</span>
+            <div class="timer-set">
+              <div><label for="setFocus">Focus</label><input type="number" id="setFocus" min="1" max="180"></div>
+              <div><label for="setBreak">Break</label><input type="number" id="setBreak" min="1" max="60"></div>
+            </div>
+            <div class="presets">
+              <button type="button" class="sm" data-f="25" data-b="5">25/5</button>
+              <button type="button" class="sm" data-f="45" data-b="15">45/15</button>
+              <button type="button" class="sm" data-f="50" data-b="10">50/10</button>
+              <button type="button" class="sm warm" id="preset5">Just 5m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="bento">
+
+    <section class="tile banner quotebar s12" id="quoteBar" aria-label="Quote">
+      <div class="qbody" id="qBody" aria-live="polite">
+        <p class="qtext" id="quote"></p>
+        <span class="qby" id="quoteBy"></span>
+      </div>
+      <div class="qactions">
+        <button type="button" class="icon" id="editQuote" aria-label="Write your own quote or mantra" aria-expanded="false" title="Write your own">&#9998;</button>
+        <button type="button" id="nextQuote">Shuffle</button>
+      </div>
+      <div class="qedit" id="qEdit" hidden>
+        <label class="sub" for="qInput">Your own quote or mantra</label>
+        <textarea id="qInput" maxlength="240" rows="2" style="min-height:64px" placeholder="Something you want to see every time you sit down."></textarea>
+        <div class="row">
+          <button type="button" class="primary" id="qSave">Save</button>
+          <button type="button" id="qCancel">Cancel</button>
+          <button type="button" id="backFamous" hidden>Back to famous quotes</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile goal s12" aria-label="Your reason">
+      <label for="goal">Why I'm doing this</label>
+      <input type="text" id="goal" maxlength="160" placeholder="The exam, the goal, the person you're proving right…" autocomplete="off">
+    </section>
+
+    <section class="tile s5" aria-label="Timer">
+      <div class="timer-top">
+        <div class="seg" role="group" aria-label="Timer mode">
+          <button type="button" data-mode="focus" id="mFocus" aria-pressed="true">Focus 25</button>
+          <button type="button" data-mode="break" id="mBreak" aria-pressed="false">Break 5</button>
+        </div>
+        <button type="button" class="warm" id="quick">Just 5 minutes</button>
+      </div>
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="track" cx="110" cy="110" r="96"/>
+          <circle class="bar" id="bar" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="603.19"/>
+        </svg>
+        <div class="readout">
+          <div class="time" id="time" role="timer">25:00</div>
+          <div class="mode-label" id="modeLabel">Focus</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="primary" id="startPause">Start</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <div class="nudge" id="nudge" aria-live="polite">Low motivation? Press “Just 5 minutes” and stop when it ends if you want.</div>
+    </section>
+
+    <section class="tile s7" aria-label="Flashcards" id="deck">
+      <div class="tile-head">
+        <h2>Flashcards</h2>
+        <span class="sub" id="deckStats"></span>
+      </div>
+      <div class="deck-meta"><span class="sub" id="cardMeta"></span><span class="sub">Click the card to flip</span></div>
+      <div class="stage">
+        <button type="button" class="flip" id="flip" aria-label="Flashcard. Press to flip.">
+          <div class="face front">
+            <span class="dot" id="dotFront"></span>
+            <span class="tag">Question</span>
+            <div class="body" id="qText"></div>
+          </div>
+          <div class="face back">
+            <span class="dot" id="dotBack"></span>
+            <span class="tag">Answer</span>
+            <div class="body" id="aText"></div>
+          </div>
+        </button>
+      </div>
+      <div class="deck-nav">
+        <button type="button" id="prevCard">Previous</button>
+        <button type="button" id="review" class="warm">Review again</button>
+        <button type="button" id="gotIt" class="primary">Got it</button>
+        <button type="button" id="nextCard">Next</button>
+      </div>
+      <form class="deck-add" id="cardForm" autocomplete="off">
+        <input type="text" id="cardQ" maxlength="240" placeholder="Question (front)" aria-label="Question (front)">
+        <input type="text" id="cardA" maxlength="500" placeholder="Answer (back)" aria-label="Answer (back)">
+        <button type="submit">Add card</button>
+      </form>
+      <div class="deck-foot">
+        <button type="button" class="sm" id="delCard">Delete this card</button>
+        <button type="button" class="sm" id="resetMarks">Clear all marks</button>
+      </div>
+    </section>
+
+    <section class="tile s5" aria-label="Tasks">
+      <div class="tile-head"><h2>This session</h2><span class="sub" id="taskCount"></span></div>
+      <form class="add" id="taskForm" autocomplete="off">
+        <input type="text" id="taskInput" maxlength="120" placeholder="Add a task" aria-label="New task">
+        <button type="submit">Add</button>
+      </form>
+      <ul class="tasks" id="tasks"></ul>
+      <div class="task-foot"><span></span><button type="button" class="sm" id="clearDone">Clear finished</button></div>
+    </section>
+
+    <section class="tile s4" aria-label="Scratchpad">
+      <div class="tile-head"><h2>Scratchpad</h2></div>
+      <textarea id="notes" placeholder="Notes go here. So do the thoughts that keep pulling you away: write them down and come back to them after."></textarea>
+      <div class="saved" id="saved"></div>
+    </section>
+
+    <section class="tile s3" aria-label="Ambience">
+      <div class="tile-head"><h2>Background sound</h2></div>
+      <div class="amb">
+        <button type="button" id="brown" aria-pressed="false">Brown noise</button>
+        <button type="button" id="rain" aria-pressed="false">Soft rain</button>
+      </div>
+      <div class="vol"><label for="volume">Volume</label><input type="range" id="volume" min="0" max="100" value="40"></div>
+    </section>
+
+  </div>
+</div>
+
+<div class="scrim" id="welcome" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+    <h2 id="wTitle">Let's set up your session</h2>
+    <p class="lead">Three quick questions. Everything stays in this browser.</p>
+    <form id="wForm" autocomplete="off">
+      <div class="field">
+        <label for="wName">What's your name or nickname?</label>
+        <input type="text" id="wName" maxlength="40" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="wTopic">What are you studying today?</label>
+        <input type="text" id="wTopic" maxlength="80" placeholder="Organic chemistry, contract law, Spanish…">
+      </div>
+      <div class="field">
+        <span class="lbl" id="wDurLabel">How long do you want to study today?</span>
+        <div class="chips" role="group" aria-labelledby="wDurLabel">
+          <button type="button" data-min="30">30m</button>
+          <button type="button" data-min="60">1h</button>
+          <button type="button" data-min="120">2h</button>
+          <button type="button" data-min="180">3h</button>
+        </div>
+        <div class="custom-min"><label for="wCustom">Or custom</label><input type="number" id="wCustom" min="5" max="1440" step="5" placeholder="90"><span>minutes</span></div>
+        <div class="calc" id="wCalc" aria-live="polite"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="wSkip">Not now</button>
+        <button type="submit" class="primary">Start studying</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- storage (same key and field names as before; cards added) ---------- */
+  var KEY = "lateDesk.v1";
+  var state = { goal:"", sessions:0, tasks:[], notes:"", cards:[], name:"", topic:"", dailyGoal:120, today:{date:"",mins:0}, theme:"dark", accent:"sage", focusMin:25, breakMin:5, customQuote:"", useCustom:false, setup:false };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === "object") { for (var k in state) if (k in parsed) state[k] = parsed[k]; } }
+  } catch(e) {}
+  if (!Array.isArray(state.tasks)) state.tasks = [];
+  if (!Array.isArray(state.cards)) state.cards = [];
+  state.cards = state.cards.filter(function(c){ return c && typeof c.q === "string" && typeof c.a === "string"; });
+  if (typeof state.sessions !== "number") state.sessions = 0;
+  function clampInt(v, lo, hi, d){ v = Math.round(Number(v)); return isFinite(v) && v >= lo && v <= hi ? v : d; }
+  state.focusMin = clampInt(state.focusMin, 1, 180, 25);
+  state.breakMin = clampInt(state.breakMin, 1, 60, 5);
+  state.dailyGoal = clampInt(state.dailyGoal, 5, 1440, 120);
+  state.name = String(state.name || "").slice(0, 40);
+  state.topic = String(state.topic || "").slice(0, 80);
+  state.customQuote = String(state.customQuote || "").slice(0, 240);
+  state.theme = state.theme === "light" ? "light" : "dark";
+  if (!state.today || typeof state.today !== "object") state.today = { date:"", mins:0 };
+  state.today.mins = clampInt(state.today.mins, 0, 100000, 0);
+  function FS(){ return state.focusMin * 60; }
+  function BS(){ return state.breakMin * 60; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch(e){ return false; } }
+  function $(id){ return document.getElementById(id); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+  /* ---------- goal ---------- */
+  var goalEl = $("goal");
+  goalEl.value = state.goal || "";
+  goalEl.addEventListener("input", function(){ state.goal = goalEl.value; save(); });
+
+  /* ---------- sessions ---------- */
+  var sessionEl = $("sessionCount");
+  function renderSessions(){ sessionEl.textContent = state.sessions; }
+  renderSessions();
+
+  /* ---------- quotes ---------- */
+  var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var QUOTES = (`The impediment to action advances action. What stands in the way becomes the way.|Marcus Aurelius
+Waste no more time arguing about what a good man should be. Be one.|Marcus Aurelius
+You could leave life right now. Let that determine what you do and say and think.|Marcus Aurelius
+It is not death that a man should fear, but he should fear never beginning to live.|Marcus Aurelius
+The soul becomes dyed with the color of its thoughts.|Marcus Aurelius
+Do every act of your life as though it were the very last act of your life.|Marcus Aurelius
+Confine yourself to the present.|Marcus Aurelius
+You always own the option of having no opinion.|Marcus Aurelius
+How much more grievous are the consequences of anger than the causes of it.|Marcus Aurelius
+A man's worth is no greater than the worth of his ambitions.|Marcus Aurelius
+Our life is what our thoughts make it.|Marcus Aurelius
+If it is not right, do not do it; if it is not true, do not say it.|Marcus Aurelius
+Very little is needed to make a happy life; it is all within yourself, in your way of thinking.|Marcus Aurelius
+Today I escaped anxiety. Or no, I discarded it, because it was within me, in my own perceptions, not outside.|Marcus Aurelius
+Think of yourself as dead. You have lived your life. Now take what's left and live it properly.|Marcus Aurelius
+Never esteem anything as of advantage to you that will make you break your word or lose your self-respect.|Marcus Aurelius
+Dwell on the beauty of life. Watch the stars, and see yourself running with them.|Marcus Aurelius
+The best revenge is not to be like your enemy.|Marcus Aurelius
+We suffer more often in imagination than in reality.|Seneca
+It is not that we have a short time to live, but that we waste a lot of it.|Seneca
+Difficulties strengthen the mind, as labor does the body.|Seneca
+While we are postponing, life speeds by.|Seneca
+If a man knows not to which port he sails, no wind is favorable.|Seneca
+Begin at once to live, and count each separate day as a separate life.|Seneca
+Associate with those who will improve you.|Seneca
+It is a rough road that leads to the heights of greatness.|Seneca
+No man is more unhappy than he who never faces adversity. For he is not permitted to prove himself.|Seneca
+Nothing is a better proof of a well-ordered mind than a man's ability to stop just where he is and pass some time in his own company.|Seneca
+The whole future lies in uncertainty: live immediately.|Seneca
+He who is brave is free.|Seneca
+Sometimes even to live is an act of courage.|Seneca
+We learn not for school, but for life.|Seneca
+To be everywhere is to be nowhere.|Seneca
+Life, if well lived, is long enough.|Seneca
+He suffers more than necessary, who suffers before it is necessary.|Seneca
+Even while we teach, we learn.|Seneca
+No man is free who is not master of himself.|Epictetus
+First say to yourself what you would be; and then do what you have to do.|Epictetus
+Wealth consists not in having great possessions, but in having few wants.|Epictetus
+If you want to improve, be content to be thought foolish and stupid.|Epictetus
+We have two ears and one mouth so that we can listen twice as much as we speak.|Epictetus
+It is impossible for a man to learn what he thinks he already knows.|Epictetus
+Don't just say you have read books. Show that through them you have learned to think better, to be a more discriminating and reflective person.|Epictetus
+Difficulties are things that show a person what they are.|Epictetus
+Circumstances don't make the man, they only reveal him to himself.|Epictetus
+Freedom is the only worthy goal in life. It is won by disregarding things that lie beyond our control.|Epictetus
+Make the best use of what is in your power, and take the rest as it happens.|Epictetus
+Only the educated are free.|Epictetus
+People are disturbed not by things, but by the views they take of them.|Epictetus
+If you wish to be a writer, write.|Epictetus
+He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.|Epictetus
+Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life.|Epictetus
+Well begun is half done.|Aristotle
+What it lies in our power to do, it lies in our power not to do.|Aristotle
+We are what we repeatedly do. Excellence, then, is not an act, but a habit.|Will Durant
+The unexamined life is not worth living.|Socrates
+The beginning is the most important part of the work.|Plato
+If you have a garden and a library, you have everything you need.|Cicero
+It does not matter how slowly you go as long as you do not stop.|Confucius
+He who learns but does not think is lost; he who thinks but does not learn is in great danger.|Confucius
+The journey of a thousand miles begins with a single step.|Lao Tzu
+Mastering others is strength. Mastering yourself is true power.|Lao Tzu
+Victorious warriors win first and then go to war.|Sun Tzu
+It is better to conquer yourself than to win a thousand battles.|The Dhammapada
+You have a right to your actions, but never to your actions' fruits.|Bhagavad Gita
+Do nothing which is of no use.|Miyamoto Musashi
+In the beginner's mind there are many possibilities, but in the expert's there are few.|Shunryu Suzuki
+Life is short, the art long.|Hippocrates
+Never a day without a line.|Pliny the Elder
+Dripping water hollows out stone, not through force but through persistence.|Ovid
+There is no royal road to geometry.|Euclid
+He who has begun has half done. Dare to be wise; begin!|Horace
+Dare to know! Have the courage to use your own understanding.|Immanuel Kant
+He who has a why to live can bear almost any how.|Friedrich Nietzsche
+Knowing is not enough; we must apply. Willing is not enough; we must do.|Johann Wolfgang von Goethe
+All of humanity's problems stem from man's inability to sit quietly in a room alone.|Blaise Pascal
+I have made this letter longer than usual because I lack the time to make it shorter.|Blaise Pascal
+Work keeps at bay three great evils: boredom, vice, and need.|Voltaire
+Doubt is not a pleasant condition, but certainty is absurd.|Voltaire
+The perfect is the enemy of the good.|Voltaire
+To be able to concentrate for a considerable time is essential to difficult achievement.|Bertrand Russell
+The struggle itself toward the heights is enough to fill a man's heart. One must imagine Sisyphus happy.|Albert Camus
+In the midst of winter, I found there was, within me, an invincible summer.|Albert Camus
+Attention is the rarest and purest form of generosity.|Simone Weil
+Attention is the beginning of devotion.|Mary Oliver
+Tell me, what is it you plan to do with your one wild and precious life?|Mary Oliver
+My experience is what I agree to attend to.|William James
+The art of being wise is the art of knowing what to overlook.|William James
+Nothing is so fatiguing as the eternal hanging on of an uncompleted task.|William James
+A wealth of information creates a poverty of attention.|Herbert Simon
+When we are no longer able to change a situation, we are challenged to change ourselves.|Viktor Frankl
+The best moments usually occur when a person's body or mind is stretched to its limits in a voluntary effort to accomplish something difficult and worthwhile.|Mihaly Csikszentmihalyi
+Becoming is better than being.|Carol Dweck
+Enthusiasm is common. Endurance is rare.|Angela Duckworth
+Life can only be understood backwards; but it must be lived forwards.|Søren Kierkegaard
+Talent hits a target no one else can hit; genius hits a target no one else can see.|Arthur Schopenhauer
+Learning how to think really means learning how to exercise some control over how and what you think.|David Foster Wallace
+Nothing great was ever achieved without enthusiasm.|Ralph Waldo Emerson
+Do the thing and you shall have the power.|Ralph Waldo Emerson
+It is not enough to be busy; so are the ants. The question is: What are we busy about?|Henry David Thoreau
+The price of anything is the amount of life you exchange for it.|Henry David Thoreau
+Well done is better than well said.|Benjamin Franklin
+Lost time is never found again.|Benjamin Franklin
+Energy and persistence conquer all things.|Benjamin Franklin
+Either write something worth reading or do something worth writing.|Benjamin Franklin
+Nothing will ever be attempted if all possible objections must first be overcome.|Samuel Johnson
+Great works are performed not by strength but by perseverance.|Samuel Johnson
+What is written without effort is in general read without pleasure.|Samuel Johnson
+A small daily task, if it be really daily, will beat the labours of a spasmodic Hercules.|Anthony Trollope
+If there is no struggle, there is no progress.|Frederick Douglass
+Education is the passport to the future, for tomorrow belongs to those who prepare for it today.|Malcolm X
+Success is to be measured not so much by the position that one has reached in life as by the obstacles which he has overcome.|Booker T. Washington
+I learned that courage was not the absence of fear, but the triumph over it.|Nelson Mandela
+Reading maketh a full man; conference a ready man; and writing an exact man.|Francis Bacon
+The best way out is always through.|Robert Frost
+If you can fill the unforgiving minute with sixty seconds' worth of distance run.|Rudyard Kipling
+Our doubts are traitors, and make us lose the good we oft might win by fearing to attempt.|William Shakespeare
+Better three hours too soon than a minute too late.|William Shakespeare
+I am not afraid of storms, for I am learning how to sail my ship.|Louisa May Alcott
+Not everything that is faced can be changed, but nothing can be changed until it is faced.|James Baldwin
+It is good to have an end to journey toward; but it is the journey that matters, in the end.|Ursula K. Le Guin
+There are years that ask questions and years that answer.|Zora Neale Hurston
+The heights by great men reached and kept were not attained by sudden flight, but they, while their companions slept, were toiling upward in the night.|Henry Wadsworth Longfellow
+Live the questions now.|Rainer Maria Rilke
+If a thing is worth doing, it is worth doing badly.|G. K. Chesterton
+Only mediocre people are always at their best.|W. Somerset Maugham
+If I have seen further, it is by standing on the shoulders of giants.|Isaac Newton
+I have no special talents. I am only passionately curious.|Albert Einstein
+The important thing is not to stop questioning.|Albert Einstein
+Imagination is more important than knowledge.|Albert Einstein
+The first principle is that you must not fool yourself, and you are the easiest person to fool.|Richard Feynman
+I learned very early the difference between knowing the name of something and knowing something.|Richard Feynman
+What I cannot create, I do not understand.|Richard Feynman
+Nothing in life is to be feared, it is only to be understood.|Marie Curie
+I was taught that the way of progress was neither swift nor easy.|Marie Curie
+Chance favors only the prepared mind.|Louis Pasteur
+A man who dares to waste one hour of time has not discovered the value of life.|Charles Darwin
+Somewhere, something incredible is waiting to be known.|Carl Sagan
+Extraordinary claims require extraordinary evidence.|Carl Sagan
+Imagination will often carry us to worlds that never were. But without it we go nowhere.|Carl Sagan
+Science is a way of thinking much more than it is a body of knowledge.|Carl Sagan
+Genius is one percent inspiration and ninety-nine percent perspiration.|Thomas Edison
+Work. Finish. Publish.|Michael Faraday
+Nothing is too wonderful to be true.|Michael Faraday
+Every man can, if he so desires, become the sculptor of his own brain.|Santiago Ramón y Cajal
+We can only see a short distance ahead, but we can see plenty there that needs to be done.|Alan Turing
+Knowledge and productivity are like compound interest.|Richard Hamming
+If you don't work on important problems, it's not likely that you'll do important work.|Richard Hamming
+Sit down before fact as a little child, be prepared to give up every preconceived notion, follow humbly wherever and to whatever abysses nature leads, or you shall learn nothing.|Thomas Henry Huxley
+What you do makes a difference, and you have to decide what kind of difference you want to make.|Jane Goodall
+Self-education is, I firmly believe, the only kind of education there is.|Isaac Asimov
+The best way to predict the future is to invent it.|Alan Kay
+The most dangerous phrase in the language is "We've always done it this way."|Grace Hopper
+There is nothing so useless as doing efficiently that which should not be done at all.|Peter Drucker
+Focusing is about saying no.|Steve Jobs
+Your time is limited, so don't waste it living someone else's life.|Steve Jobs
+Email is a wonderful thing for people whose role in life is to be on top of things. But not for me; my role is to be on the bottom of things.|Donald Knuth
+Simplicity is prerequisite for reliability.|Edsger Dijkstra
+I constantly see people rise in life who are not the smartest, sometimes not even the most diligent, but they are learning machines.|Charlie Munger
+Spend each day trying to be a little wiser than you were when you woke up.|Charlie Munger
+Take a simple idea and take it seriously.|Charlie Munger
+If more information was the answer, then we'd all be billionaires with perfect abs.|Derek Sivers
+You do not rise to the level of your goals. You fall to the level of your systems.|James Clear
+Every action you take is a vote for the type of person you wish to become.|James Clear
+Pain + Reflection = Progress.|Ray Dalio
+The key is not to prioritize what's on your schedule, but to schedule your priorities.|Stephen Covey
+Plans are worthless, but planning is everything.|Dwight D. Eisenhower
+The details are not the details. They make the design.|Charles Eames
+Good design is as little design as possible.|Dieter Rams
+Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.|Antoine de Saint-Exupéry
+Great things are done by a series of small things brought together.|Vincent van Gogh
+What would life be if we had no courage to attempt anything?|Vincent van Gogh
+I merely took the energy it takes to pout and wrote some blues.|Duke Ellington
+Inspiration is for amateurs; the rest of us just show up and get to work.|Chuck Close
+Discipline equals freedom.|Jocko Willink
+Only the disciplined ones are free in life.|Eliud Kipchoge
+No human is limited.|Eliud Kipchoge
+Start where you are. Use what you have. Do what you can.|Arthur Ashe
+Perfection is not attainable, but if we chase perfection we can catch excellence.|Vince Lombardi
+Be quick, but don't hurry.|John Wooden
+Do not let what you cannot do interfere with what you can do.|John Wooden
+Failure is not fatal, but failure to change might be.|John Wooden
+It's what you learn after you know it all that counts.|John Wooden
+Don't measure yourself by what you have accomplished, but by what you should have accomplished with your ability.|John Wooden
+I hated every minute of training, but I said, 'Don't quit. Suffer now and live the rest of your life as a champion.'|Muhammad Ali
+Champions aren't made in gyms. Champions are made from something they have deep inside them: a desire, a dream, a vision.|Muhammad Ali
+I've failed over and over and over again in my life. And that is why I succeed.|Michael Jordan
+The key is not the will to win. Everybody has that. It is the will to prepare to win that is important.|Bobby Knight
+Pressure is a privilege.|Billie Jean King
+Everything is practice.|Pelé
+Absorb what is useful, discard what is not, add what is uniquely your own.|Bruce Lee
+Rest at the end, not in the middle.|Kobe Bryant
+Courage is grace under pressure.|Ernest Hemingway
+How we spend our days is, of course, how we spend our lives.|Annie Dillard
+Pain is inevitable. Suffering is optional.|Haruki Murakami
+Nothing will work unless you do.|Maya Angelou
+Do the best you can until you know better. Then when you know better, do better.|Maya Angelou
+You fail only if you stop writing.|Ray Bradbury
+First forget inspiration. Habit is more dependable.|Octavia E. Butler
+Amateurs sit and wait for inspiration, the rest of us just get up and go to work.|Stephen King
+Talent is cheaper than table salt. What separates the talented individual from the successful one is a lot of hard work.|Stephen King
+You can't wait for inspiration. You have to go after it with a club.|Jack London
+A book must be the axe for the frozen sea within us.|Franz Kafka
+The two most powerful warriors are patience and time.|Leo Tolstoy
+To see what is in front of one's nose needs a constant struggle.|George Orwell
+Almost everything will work again if you unplug it for a few minutes, including you.|Anne Lamott
+You must do the thing you think you cannot do.|Eleanor Roosevelt
+Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n").map(function(l){ var p = l.split("|"); return { t: p[0].trim(), a: (p[1] || "").trim() }; });
+  var qBar = $("quoteBar"), qBody = $("qBody"), qEl = $("quote"), qBy = $("quoteBy"), qEdit = $("qEdit"), qInput = $("qInput"), editBtn = $("editQuote");
+  var qi = Math.floor(Math.random() * QUOTES.length), qTimer;
+  function usingCustom(){ return state.useCustom && state.customQuote; }
+  function paintQuote(){
+    if (usingCustom()){ qEl.textContent = state.customQuote; qBy.textContent = "Your reminder"; }
+    else { var q = QUOTES[qi]; qEl.textContent = "\u201C" + q.t + "\u201D"; qBy.textContent = q.a; }
+    $("backFamous").hidden = !usingCustom();
+  }
+  function swapQuote(fn){
+    if (REDUCED){ fn(); paintQuote(); return; }
+    qBody.classList.add("fade");
+    setTimeout(function(){ fn(); paintQuote(); qBody.classList.remove("fade"); }, 450);
+  }
+  function startRotation(){
+    clearInterval(qTimer);
+    qTimer = setInterval(function(){
+      if (usingCustom() || !qEdit.hidden) return;
+      swapQuote(function(){ qi = (qi + 1) % QUOTES.length; });
+    }, 90000);
+  }
+  function closeEdit(){ qEdit.hidden = true; editBtn.setAttribute("aria-expanded", "false"); }
+  $("nextQuote").addEventListener("click", function(){
+    swapQuote(function(){
+      var n; do { n = Math.floor(Math.random() * QUOTES.length); } while (n === qi && QUOTES.length > 1);
+      qi = n; state.useCustom = false; save();
+    });
+    closeEdit(); startRotation();
+  });
+  editBtn.addEventListener("click", function(){
+    var open = qEdit.hidden;
+    qEdit.hidden = !open; editBtn.setAttribute("aria-expanded", String(open));
+    if (open){ qInput.value = state.customQuote; qInput.focus(); }
+  });
+  $("qSave").addEventListener("click", function(){
+    var v = qInput.value.trim();
+    state.customQuote = v; state.useCustom = !!v; save();
+    closeEdit(); swapQuote(function(){});
+  });
+  $("qCancel").addEventListener("click", closeEdit);
+  $("backFamous").addEventListener("click", function(){
+    state.useCustom = false; save(); closeEdit(); swapQuote(function(){});
+  });
+  if (!REDUCED){
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+    var glide = function(){
+      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+      qBar.style.setProperty("--mx", cx + "px"); qBar.style.setProperty("--my", cy + "px");
+      raf = (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) ? requestAnimationFrame(glide) : null;
+    };
+    qBar.addEventListener("mouseenter", function(e){
+      var r = qBar.getBoundingClientRect(); cx = tx = e.clientX - r.left; cy = ty = e.clientY - r.top;
+    });
+    qBar.addEventListener("mousemove", function(e){
+      var r = qBar.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(glide);
+    });
+  }
+  paintQuote(); startRotation();
+
+  /* ---------- audio helpers ---------- */
+  var actx = null;
+  function ctx(){
+    if (!actx){ var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  }
+  function chime(){
+    var c = ctx(); if (!c) return;
+    [523.25, 659.25, 783.99].forEach(function(f, i){
+      var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i*0.28;
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+1.4);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+1.5);
+    });
+  }
+  function softTick(){
+    var c = ctx(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+    o.type = "sine"; o.frequency.setValueAtTime(660, t); o.frequency.exponentialRampToValueAtTime(880, t+0.12);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.3);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.35);
+  }
+
+  /* ---------- timer ---------- */
+  var CIRC = 603.19;
+  var timeEl = $("time"), barEl = $("bar"), dialEl = $("dial"), labelEl = $("modeLabel");
+  var startBtn = $("startPause"), nudgeEl = $("nudge");
+  var modeBtns = document.querySelectorAll("[data-mode]");
+  var DEFAULT_NUDGE = "Low motivation? Press “Just 5 minutes” and stop when it ends if you want.";
+  var kind = "focus";          // focus | break | quick
+  var total = FS(), remaining = FS(), endAt = null, ticker = null, running = false, label = "Focus";
+
+  function fmt(s){ s = Math.max(0, Math.ceil(s)); var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+  function render(){
+    timeEl.textContent = fmt(remaining);
+    barEl.style.strokeDashoffset = CIRC * (remaining/total);
+    labelEl.textContent = label;
+    dialEl.classList.toggle("break", kind === "break");
+    dialEl.classList.toggle("running", running);
+    startBtn.textContent = running ? "Pause" : (remaining < total ? "Resume" : "Start");
+    modeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.mode === kind)); });
+    document.title = (running ? fmt(remaining) + " · " : "") + "Late Desk";
+  }
+  function setTimer(k, secs, lab){ stop(); kind = k; total = secs; remaining = secs; label = lab; render(); }
+  function stop(){ clearInterval(ticker); ticker = null; running = false; endAt = null; }
+  function start(){
+    if (running) return;
+    ctx();
+    running = true; endAt = Date.now() + remaining*1000;
+    ticker = setInterval(tick, 250);
+    nudgeEl.textContent = kind === "break" ? "Step away from the screen. Water, stretch, window." :
+      (kind === "quick" ? "Five minutes. That's the entire deal. Begin with the easiest bit." : "Heads down. One task at a time.");
+    render();
+  }
+  function pause(){ remaining = Math.max(0, (endAt - Date.now())/1000); stop(); render(); }
+  function tick(){
+    remaining = Math.max(0, (endAt - Date.now())/1000);
+    if (remaining <= 0){ finish(); return; }
+    render();
+  }
+  function finish(){
+    var was = kind, mins = Math.round(total/60);
+    stop(); chime();
+    if (was === "break"){
+      setTimer("focus", FS(), "Focus");
+      nudgeEl.textContent = "Break's over. Ready when you are.";
+      return;
+    }
+    state.sessions++; addMinutes(mins); renderSessions();
+    if (was === "quick"){
+      setTimer("focus", FS(), "Focus");
+      nudgeEl.innerHTML = "Five minutes done. You started, and that was the hard part. Keep going?" +
+        '<div class="row"><button type="button" class="primary" id="goOn">Keep going, 20 more</button><button type="button" id="stopHere">Stop here</button></div>';
+      $("goOn").addEventListener("click", function(){ setTimer("focus", 1200, "Keep going"); start(); });
+      $("stopHere").addEventListener("click", function(){ nudgeEl.textContent = "Good. That counts. Come back whenever."; });
+    } else {
+      setTimer("break", BS(), "Break");
+      nudgeEl.textContent = "Session finished. Take five.";
+    }
+  }
+  startBtn.addEventListener("click", function(){ running ? pause() : start(); });
+  $("reset").addEventListener("click", function(){
+    var t = (label === "Keep going") ? 1200 : (kind === "focus" ? FS() : kind === "break" ? BS() : 300);
+    setTimer(kind, t, label); nudgeEl.textContent = DEFAULT_NUDGE;
+  });
+  modeBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (b.dataset.mode === "focus") setTimer("focus", FS(), "Focus");
+      else setTimer("break", BS(), "Break");
+      nudgeEl.textContent = DEFAULT_NUDGE;
+    });
+  });
+  $("quick").addEventListener("click", function(){ setTimer("quick", 300, "Just 5 minutes"); start(); });
+  render();
+
+  /* ---------- flashcards ---------- */
+  var flipEl = $("flip"), qText = $("qText"), aText = $("aText"), metaEl = $("cardMeta"), statsEl = $("deckStats");
+  var dotF = $("dotFront"), dotB = $("dotBack");
+  var idx = 0, flipped = false, swapTimer = null;
+  var deckBtns = ["prevCard","nextCard","gotIt","review","delCard"].map($);
+
+  function setFlipped(v){ flipped = v; flipEl.classList.toggle("flipped", v); }
+  function paintCard(){
+    var n = state.cards.length;
+    if (!n){
+      qText.textContent = "No cards yet. Add a question and an answer below.";
+      aText.textContent = "";
+      dotF.className = "dot"; dotB.className = "dot";
+      metaEl.textContent = "Empty deck";
+    } else {
+      var c = state.cards[idx];
+      qText.textContent = c.q; aText.textContent = c.a;
+      var cls = "dot" + (c.status === "got" ? " got" : c.status === "review" ? " review" : "");
+      dotF.className = cls; dotB.className = cls;
+      metaEl.textContent = "Card " + (idx+1) + " of " + n;
+    }
+    var got = state.cards.filter(function(c){ return c.status === "got"; }).length;
+    var rev = state.cards.filter(function(c){ return c.status === "review"; }).length;
+    statsEl.textContent = n ? got + " got it, " + rev + " to review, " + n + " total" : "";
+    deckBtns.forEach(function(b){ b.disabled = !n; });
+    $("resetMarks").disabled = !n;
+  }
+  function showCard(i){
+    var n = state.cards.length;
+    idx = n ? ((i % n) + n) % n : 0;
+    clearTimeout(swapTimer);
+    if (flipped){
+      setFlipped(false);
+      swapTimer = setTimeout(paintCard, 300);   // change text while the card is edge-on
+    } else paintCard();
+  }
+  flipEl.addEventListener("click", function(){ if (state.cards.length) setFlipped(!flipped); });
+  $("nextCard").addEventListener("click", function(){ showCard(idx+1); });
+  $("prevCard").addEventListener("click", function(){ showCard(idx-1); });
+  function mark(status){
+    if (!state.cards.length) return;
+    state.cards[idx].status = status; save();
+    var n = state.cards.length;
+    if (n === 1){ paintCard(); } else showCard(idx+1);
+    if (status === "got") softTick();
+  }
+  $("gotIt").addEventListener("click", function(){ mark("got"); });
+  $("review").addEventListener("click", function(){ mark("review"); });
+  $("delCard").addEventListener("click", function(){
+    if (!state.cards.length) return;
+    state.cards.splice(idx, 1); save();
+    showCard(Math.min(idx, state.cards.length-1));
+    paintCard();
+  });
+  $("resetMarks").addEventListener("click", function(){
+    state.cards.forEach(function(c){ delete c.status; }); save(); paintCard();
+  });
+  $("cardForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var q = $("cardQ"), a = $("cardA");
+    var qv = q.value.trim(), av = a.value.trim();
+    if (!qv || !av){ (qv ? a : q).focus(); return; }
+    state.cards.push({ id: uid(), q: qv, a: av });
+    save(); q.value = ""; a.value = ""; q.focus();
+    showCard(state.cards.length-1); paintCard();
+  });
+  $("deck").addEventListener("keydown", function(ev){
+    var t = ev.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA") return;
+    if (ev.key === "ArrowRight") showCard(idx+1);
+    else if (ev.key === "ArrowLeft") showCard(idx-1);
+  });
+  paintCard();
+
+  /* ---------- tasks ---------- */
+  var listEl = $("tasks"), formEl = $("taskForm"), inputEl = $("taskInput"), countEl = $("taskCount");
+  function renderTasks(){
+    listEl.innerHTML = "";
+    if (!state.tasks.length){
+      var e = document.createElement("li"); e.className = "empty"; e.textContent = "Nothing here yet. Add the first small thing you'll do.";
+      listEl.appendChild(e);
+    }
+    state.tasks.forEach(function(t){
+      var li = document.createElement("li"); if (t.done) li.className = "done";
+      var tk = document.createElement("button"); tk.type = "button"; tk.className = "tick";
+      tk.setAttribute("aria-label", (t.done ? "Mark as not done: " : "Mark as done: ") + t.text);
+      tk.setAttribute("aria-pressed", String(!!t.done));
+      tk.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+      tk.addEventListener("click", function(){ t.done = !t.done; save(); renderTasks(); if (t.done) softTick(); });
+      var span = document.createElement("span"); span.className = "txt"; span.textContent = t.text;
+      var del = document.createElement("button"); del.type = "button"; del.className = "del";
+      del.setAttribute("aria-label", "Delete task: " + t.text); del.innerHTML = "&times;";
+      del.addEventListener("click", function(){ state.tasks = state.tasks.filter(function(x){ return x.id !== t.id; }); save(); renderTasks(); });
+      li.appendChild(tk); li.appendChild(span); li.appendChild(del); listEl.appendChild(li);
+    });
+    var done = state.tasks.filter(function(t){ return t.done; }).length;
+    countEl.textContent = state.tasks.length ? done + " of " + state.tasks.length + " done" : "";
+  }
+  formEl.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = inputEl.value.trim(); if (!v) return;
+    state.tasks.push({ id: uid(), text: v, done: false });
+    inputEl.value = ""; save(); renderTasks(); inputEl.focus();
+  });
+  $("clearDone").addEventListener("click", function(){
+    state.tasks = state.tasks.filter(function(t){ return !t.done; }); save(); renderTasks();
+  });
+  renderTasks();
+
+  /* ---------- scratchpad ---------- */
+  var notesEl = $("notes"), savedEl = $("saved"), noteTimer, savedTimer;
+  notesEl.value = state.notes || "";
+  notesEl.addEventListener("input", function(){
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){
+      state.notes = notesEl.value;
+      savedEl.textContent = save() ? "Saved" : "Couldn't save. Your browser may be blocking storage.";
+      clearTimeout(savedTimer); savedTimer = setTimeout(function(){ savedEl.textContent = ""; }, 1800);
+    }, 400);
+  });
+  window.addEventListener("beforeunload", function(){ state.notes = notesEl.value; save(); });
+
+  /* ---------- ambience ---------- */
+  var brownBtn = $("brown"), rainBtn = $("rain"), volEl = $("volume");
+  var master = null, sources = [], dropTimer = null, current = null, whiteBuf = null, brownBuf = null;
+
+  function makeBuffers(c){
+    var len = c.sampleRate * 6;
+    whiteBuf = c.createBuffer(1, len, c.sampleRate);
+    brownBuf = c.createBuffer(1, len, c.sampleRate);
+    var w = whiteBuf.getChannelData(0), b = brownBuf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++){
+      var r = Math.random()*2 - 1;
+      w[i] = r;
+      last = (last + 0.02*r) / 1.02;
+      b[i] = last * 3.5;
+    }
+    var fade = 2000;
+    for (var j = 0; j < fade; j++){ b[len-1-j] *= j/fade; b[j] *= j/fade; }
+  }
+  function loopSource(c, buf){ var s = c.createBufferSource(); s.buffer = buf; s.loop = true; return s; }
+  function volValue(){ return Math.pow(volEl.value/100, 2) * 0.9; }
+
+  function stopAmbience(){
+    if (!master || !current) return;
+    var c = actx, m = master, old = sources;
+    m.gain.cancelScheduledValues(c.currentTime);
+    m.gain.setTargetAtTime(0.0001, c.currentTime, 0.15);
+    clearInterval(dropTimer); dropTimer = null;
+    setTimeout(function(){ old.forEach(function(s){ try{ s.stop(); }catch(e){} }); m.disconnect(); }, 700);
+    sources = []; master = null; current = null;
+    brownBtn.setAttribute("aria-pressed","false"); rainBtn.setAttribute("aria-pressed","false");
+  }
+  function startAmbience(type){
+    var c = ctx();
+    if (!c){ savedEl.textContent = "Audio isn't supported in this browser."; return; }
+    if (!whiteBuf) makeBuffers(c);
+    master = c.createGain(); master.gain.value = 0.0001; master.connect(c.destination);
+
+    if (type === "brown"){
+      var s = loopSource(c, brownBuf);
+      var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+      s.connect(lp); lp.connect(master); s.start(); sources.push(s);
+    } else {
+      var w = loopSource(c, whiteBuf);
+      var hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 800;
+      var lp2 = c.createBiquadFilter(); lp2.type = "lowpass"; lp2.frequency.value = 6500;
+      var wg = c.createGain(); wg.gain.value = 0.22;
+      w.connect(hp); hp.connect(lp2); lp2.connect(wg); wg.connect(master); w.start(); sources.push(w);
+      var b = loopSource(c, brownBuf);
+      var blp = c.createBiquadFilter(); blp.type = "lowpass"; blp.frequency.value = 300;
+      var bg = c.createGain(); bg.gain.value = 0.35;
+      b.connect(blp); blp.connect(bg); bg.connect(master); b.start(); sources.push(b);
+      dropTimer = setInterval(function(){
+        if (!master || Math.random() > 0.55) return;
+        var d = c.createBufferSource(); d.buffer = whiteBuf;
+        var bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1500 + Math.random()*3500; bp.Q.value = 6;
+        var dg = c.createGain(), t = c.currentTime;
+        dg.gain.setValueAtTime(0.0001, t);
+        dg.gain.exponentialRampToValueAtTime(0.25 + Math.random()*0.2, t+0.004);
+        dg.gain.exponentialRampToValueAtTime(0.0001, t+0.05);
+        d.connect(bp); bp.connect(dg); dg.connect(master);
+        d.start(t, Math.random()*4, 0.06);
+      }, 110);
+    }
+    master.gain.setTargetAtTime(Math.max(volValue(), 0.0001), c.currentTime, 0.4);
+    current = type;
+    brownBtn.setAttribute("aria-pressed", String(type === "brown"));
+    rainBtn.setAttribute("aria-pressed", String(type === "rain"));
+  }
+  function toggle(type){
+    if (current === type){ stopAmbience(); return; }
+    if (current) stopAmbience();
+    startAmbience(type);
+  }
+  brownBtn.addEventListener("click", function(){ toggle("brown"); });
+  rainBtn.addEventListener("click", function(){ toggle("rain"); });
+  volEl.addEventListener("input", function(){
+    if (master && actx) master.gain.setTargetAtTime(Math.max(volValue(), 0.0001), actx.currentTime, 0.05);
+  });
+  /* ---------- personalization, daily goal, theme, settings ---------- */
+  var ROOT = document.documentElement;
+  var ACCENTS = [
+    { id:"sage",   n:"Sage Green",      c:"#5e9e85", i:"#07120d" },
+    { id:"blue",   n:"Pacific Blue",    c:"#4f8fd6", i:"#05101d" },
+    { id:"amber",  n:"Warm Amber",      c:"#d09a4b", i:"#1c1203" },
+    { id:"coral",  n:"Muted Coral",     c:"#d6766c", i:"#1f0a08" },
+    { id:"violet", n:"Slate Violet",    c:"#8a82c6", i:"#100d22" },
+    { id:"silver", n:"Titanium Silver", c:"#a4abb4", i:"#101214" },
+    { id:"teal",   n:"Eucalyptus Teal", c:"#45a39f", i:"#031413" },
+    { id:"terra",  n:"Terracotta",      c:"#c2704f", i:"#1d0b04" },
+    { id:"sand",   n:"Sand Gold",       c:"#c8ad72", i:"#1a1304" },
+    { id:"indigo", n:"Indigo",          c:"#5d62cf", i:"#ffffff" }
+  ];
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function dateKey(){ var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+  function todayMins(){
+    if (state.today.date !== dateKey()) state.today = { date: dateKey(), mins: 0 };
+    return state.today.mins;
+  }
+  function fmtDur(m){ var h = Math.floor(m/60), r = m % 60; return h ? h + "h" + (r ? " " + r + "m" : "") : r + "m"; }
+  function addMinutes(n){ todayMins(); state.today.mins += n; save(); renderDaily(); }
+  function renderDaily(){
+    var m = todayMins(), g = state.dailyGoal, pct = Math.min(1, m / g);
+    $("dailyRing").style.strokeDashoffset = 75.4 * (1 - pct);
+    var t = $("dailyText");
+    t.innerHTML = "<b>" + m + "</b> / " + g + " mins today";
+    $("daily").setAttribute("aria-label", m + " of " + g + " minutes studied today" + (m >= g ? ", goal reached" : ""));
+  }
+  function renderIdentity(){
+    $("greeting").textContent = state.name ? "Ready to lock in, " + state.name + "." : "Late Desk";
+    var n = Math.max(1, Math.ceil(state.dailyGoal / state.focusMin));
+    var bits = [];
+    if (state.topic) bits.push("Studying " + state.topic + ".");
+    bits.push("Goal " + fmtDur(state.dailyGoal) + ", about " + n + " focus session" + (n === 1 ? "" : "s") + ".");
+    $("topicLine").textContent = bits.join(" ");
+  }
+
+  /* theme + accent */
+  var swWrap = $("swatches");
+  ACCENTS.forEach(function(a){
+    var b = document.createElement("button"); b.type = "button"; b.className = "sw";
+    b.style.setProperty("--c", a.c); b.dataset.accent = a.id;
+    b.setAttribute("aria-label", a.n); b.title = a.n; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){ state.accent = a.id; save(); applyTheme(); });
+    swWrap.appendChild(b);
+  });
+  var themeBtns = document.querySelectorAll("[data-theme-btn]");
+  themeBtns.forEach(function(b){
+    b.addEventListener("click", function(){ state.theme = b.dataset.themeBtn; save(); applyTheme(); });
+  });
+  function applyTheme(){
+    ROOT.setAttribute("data-theme", state.theme);
+    var a = ACCENTS.filter(function(x){ return x.id === state.accent; })[0] || ACCENTS[0];
+    ROOT.style.setProperty("--accent", a.c); ROOT.style.setProperty("--accent-ink", a.i);
+    $("accentName").textContent = a.n;
+    themeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.themeBtn === state.theme)); });
+    swWrap.querySelectorAll(".sw").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.accent === a.id)); });
+  }
+
+  /* settings popover + timers */
+  var pop = $("pop"), gear = $("gear");
+  function closePop(){ pop.hidden = true; gear.setAttribute("aria-expanded", "false"); }
+  gear.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = pop.hidden; pop.hidden = !open; gear.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", function(e){ if (!pop.hidden && !pop.contains(e.target)) closePop(); });
+  var setF = $("setFocus"), setB = $("setBreak"), presetBtns = document.querySelectorAll("[data-f]");
+  function syncTimerUI(){
+    setF.value = state.focusMin; setB.value = state.breakMin;
+    $("mFocus").textContent = "Focus " + state.focusMin; $("mBreak").textContent = "Break " + state.breakMin;
+    presetBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", String(Number(b.dataset.f) === state.focusMin && Number(b.dataset.b) === state.breakMin));
+    });
+  }
+  function applyTimers(){
+    syncTimerUI(); save(); renderIdentity();
+    if (!running && remaining === total && (label === "Focus" || label === "Break")) setTimer(kind, kind === "break" ? BS() : FS(), label);
+  }
+  setF.addEventListener("change", function(){ state.focusMin = clampInt(setF.value, 1, 180, state.focusMin); applyTimers(); });
+  setB.addEventListener("change", function(){ state.breakMin = clampInt(setB.value, 1, 60, state.breakMin); applyTimers(); });
+  presetBtns.forEach(function(b){
+    b.addEventListener("click", function(){ state.focusMin = Number(b.dataset.f); state.breakMin = Number(b.dataset.b); applyTimers(); });
+  });
+  $("preset5").addEventListener("click", function(){ closePop(); $("quick").click(); });
+
+  /* welcome / personalize modal */
+  var scrim = $("welcome"), wName = $("wName"), wTopic = $("wTopic"), wCustom = $("wCustom"), wCalc = $("wCalc");
+  var chips = document.querySelectorAll("[data-min]"), wMin = 120, lastFocus = null;
+  function wUpdate(){
+    var n = Math.ceil(wMin / state.focusMin);
+    wCalc.textContent = wMin ? fmtDur(wMin) + " is about " + n + " focus session" + (n === 1 ? "" : "s") + " of " + state.focusMin + " minutes." : "Pick a length or enter your own.";
+    chips.forEach(function(b){ b.setAttribute("aria-pressed", String(!wCustom.value && Number(b.dataset.min) === wMin)); });
+  }
+  chips.forEach(function(b){ b.addEventListener("click", function(){ wMin = Number(b.dataset.min); wCustom.value = ""; wUpdate(); }); });
+  wCustom.addEventListener("input", function(){ wMin = clampInt(wCustom.value, 5, 1440, 0); wUpdate(); });
+  function openWelcome(){
+    lastFocus = document.activeElement;
+    wName.value = state.name; wTopic.value = state.topic; wMin = state.dailyGoal;
+    wCustom.value = [30, 60, 120, 180].indexOf(wMin) < 0 ? wMin : "";
+    wUpdate(); scrim.hidden = false; wName.focus();
+  }
+  function closeWelcome(){
+    scrim.hidden = true; state.setup = true; save();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("wForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    state.name = wName.value.trim().slice(0, 40);
+    state.topic = wTopic.value.trim().slice(0, 80);
+    if (wMin >= 5) state.dailyGoal = wMin;
+    closeWelcome(); renderIdentity(); renderDaily();
+  });
+  $("wSkip").addEventListener("click", closeWelcome);
+  $("personalize").addEventListener("click", openWelcome);
+  scrim.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    var f = scrim.querySelectorAll("input,button"), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (!scrim.hidden) closeWelcome(); else if (!pop.hidden) closePop(); else if (!qEdit.hidden) closeEdit();
+  });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) renderDaily(); });
+
+  /* init */
+  applyTheme(); syncTimerUI(); renderIdentity(); renderDaily();
+  if (!state.name && !state.setup) openWelcome();
+})();
+</script>
+</body>
+</html>
