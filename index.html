@@ -3500,3 +3500,54 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
 
 </body>
 </html>
+/* SETTINGS MENU — FIX LAYERING */
+.head-right:has(.pop-wrap.settings-open) {
+  position: relative;
+  z-index: 1200;
+}
+
+.pop-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.pop-wrap.settings-open {
+  position: relative;
+  z-index: 1200;
+}
+
+.pop-wrap.settings-open #pop {
+  display: block;
+  position: fixed !important;
+  top: max(76px, calc(env(safe-area-inset-top) + 64px)) !important;
+  right: max(14px, env(safe-area-inset-right)) !important;
+  left: auto !important;
+  width: 340px;
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  z-index: 1201 !important;
+  isolation: isolate;
+  overscroll-behavior: contain;
+}
+
+.pop-wrap.settings-open #pop[hidden] {
+  display: none !important;
+}
+
+#popScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1199;
+}
+
+@media (max-width: 600px) {
+  .pop-wrap.settings-open #pop {
+    top: max(68px, calc(env(safe-area-inset-top) + 58px)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 82px);
+  }
+}
