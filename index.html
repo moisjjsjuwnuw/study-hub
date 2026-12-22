@@ -722,6 +722,106 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 }
 
 </style>
+<style id="late-desk-visual-refinement">
+/* LATE DESK — visual refinement layer. Keeps the existing markup, storage and event handlers intact. */
+:root{
+  --r:26px;--bg:#080d12;--card:rgba(17,27,34,.86);--card-2:rgba(24,38,46,.92);
+  --hair:rgba(196,226,218,.11);--hair-2:rgba(196,226,218,.19);
+  --text:#eff8f5;--muted:#9aada8;--accent:#80d8b4;--accent-hi:#a0ebcb;
+  --accent-text:#a0ebcb;--accent-soft:rgba(128,216,180,.13);--accent-line:rgba(128,216,180,.4);
+  --accent-edge:rgba(128,216,180,.28);--accent-glow:rgba(87,209,164,.18);--accent-back:#142b27;
+  --pop-bg:rgba(12,22,27,.97);--hover:rgba(128,216,180,.1);--fill:rgba(255,255,255,.045);--seg-on:rgba(128,216,180,.17);
+  --warm:#e8bd7b;
+}
+html{background:var(--bg)}
+body{
+  background:radial-gradient(ellipse at 12% 2%,rgba(39,111,91,.22),transparent 34rem),
+    radial-gradient(ellipse at 92% 14%,rgba(55,93,130,.18),transparent 32rem),
+    radial-gradient(ellipse at 52% 100%,rgba(39,85,77,.14),transparent 38rem),var(--bg);
+  background-attachment:fixed;color:var(--text);letter-spacing:-.012em;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.2;background-image:radial-gradient(rgba(255,255,255,.12) .55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.wrap{width:min(1240px,calc(100% - 44px));margin-inline:auto;padding:34px 0 72px}
+header{padding:10px 2px 28px;align-items:center;gap:20px}
+.brand h1{font-size:clamp(30px,4vw,48px);font-weight:760;letter-spacing:-.065em;line-height:1.02;background:linear-gradient(110deg,#f5fbf8 10%,#a6e9ce 60%,#a8c9db);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .sub{margin-top:9px;font-size:13px;letter-spacing:.015em}
+.head-right{gap:9px}
+.pill-stat,.daily,#personalize,.icon{border:1px solid var(--hair)!important;background:rgba(20,34,40,.7)!important;backdrop-filter:blur(18px);box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.pill-stat{border-radius:999px;padding:10px 14px;font-size:12px}
+#personalize{border-color:var(--accent-edge)!important;background:linear-gradient(135deg,rgba(128,216,180,.2),rgba(128,216,180,.08))!important;color:var(--accent-hi);font-weight:700;border-radius:999px;padding:11px 16px}
+.bento{gap:15px}
+.tile{position:relative;overflow:hidden;border:1px solid var(--hair)!important;border-radius:var(--r)!important;background:linear-gradient(145deg,rgba(24,39,46,.9),rgba(13,23,29,.88))!important;box-shadow:0 18px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);padding:23px!important;backdrop-filter:blur(20px);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.tile:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(176,238,213,.22),transparent);pointer-events:none}
+.tile:hover{border-color:rgba(128,216,180,.23)!important;box-shadow:0 22px 60px rgba(0,0,0,.24),0 0 28px rgba(80,194,151,.045)}
+.tile h2{font-size:19px;letter-spacing:-.035em;font-weight:730}
+.tile-head{margin-bottom:15px;gap:12px}
+.sub,.spark-muted{color:var(--muted)}
+.quotebar{background:linear-gradient(115deg,rgba(26,58,53,.94),rgba(20,39,48,.92) 62%,rgba(25,34,48,.92))!important;min-height:150px}
+.qtext{font-size:clamp(20px,2.5vw,29px);font-weight:620;letter-spacing:-.035em;line-height:1.3;max-width:760px}
+.qby{color:#a6c9bc;font-size:12px;margin-top:10px}
+.qactions{gap:8px}
+.goal{display:flex;align-items:center;gap:14px}
+.goal label{color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap}
+input,textarea,select{border:1px solid var(--hair-2)!important;background:rgba(5,13,17,.55)!important;color:var(--text)!important;border-radius:13px!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.12);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none!important;border-color:rgba(128,216,180,.62)!important;box-shadow:0 0 0 3px rgba(128,216,180,.11)!important}
+button{font-weight:620;letter-spacing:-.012em;transition:transform .16s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+button:not(:disabled):active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--accent-hi)!important;outline-offset:3px}
+button.primary,#startPause,#gotIt{background:linear-gradient(135deg,#8be2bd,#54b78e)!important;color:#082017!important;border:1px solid rgba(190,255,225,.35)!important;box-shadow:0 7px 20px rgba(66,180,132,.17);font-weight:760}
+button.primary:hover,#startPause:hover,#gotIt:hover{box-shadow:0 9px 26px rgba(66,180,132,.27);filter:brightness(1.04)}
+button.warm,.warm{color:#f0c98d!important}
+button.sm,button:not(.primary):not(.icon):not(.flip):not(.tbtn){border-color:var(--hair-2)}
+.seg{background:rgba(3,12,16,.45);border:1px solid var(--hair);border-radius:14px;padding:4px}
+.seg button[aria-pressed="true"],.seg button.active{background:var(--seg-on)!important;color:var(--accent-hi)!important;box-shadow:inset 0 0 0 1px rgba(128,216,180,.15)}
+.t-timer{background:radial-gradient(ellipse at 50% 42%,rgba(67,139,111,.16),transparent 58%),linear-gradient(145deg,rgba(21,42,43,.95),rgba(12,23,29,.96))!important}
+.dial{filter:drop-shadow(0 0 22px rgba(128,216,180,.11))}
+.time{font-size:clamp(46px,6vw,66px)!important;font-weight:680!important;letter-spacing:-.075em!important;font-variant-numeric:tabular-nums}
+.mode-label{text-transform:uppercase;letter-spacing:.22em;font-size:10px;color:var(--accent-hi)}
+.nudge{border:1px solid rgba(128,216,180,.13);background:rgba(128,216,180,.055);border-radius:14px;padding:12px 14px;color:#b5c9c1;font-size:12px;line-height:1.55}
+.sbar{height:6px!important;background:rgba(255,255,255,.07)!important;border-radius:99px;overflow:hidden}
+.stage{perspective:1200px}
+.flip{border:1px solid rgba(128,216,180,.18)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(28,49,53,.96),rgba(14,27,34,.98))!important;box-shadow:inset 0 1px rgba(255,255,255,.05),0 14px 35px rgba(0,0,0,.16)}
+.flip .tag{color:var(--accent-hi)!important;text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.flip .body{font-size:clamp(18px,2vw,24px);font-weight:600;line-height:1.4}
+.deck-nav,.deck-foot,.controls{gap:8px}
+.tasks{gap:8px}
+.tasks li{border:1px solid var(--hair);background:rgba(255,255,255,.025);border-radius:12px;padding:10px 12px}
+#notes{min-height:190px;line-height:1.65}
+.music,.snd-now,.spark-box{border:1px solid var(--hair)!important;background:rgba(4,14,18,.28)!important;border-radius:17px!important;padding:16px!important}
+.ah{font-size:13px!important;text-transform:uppercase;letter-spacing:.13em;color:var(--accent-hi)}
+.snd-list{gap:9px}
+.snd-list>*{border:1px solid var(--hair)!important;border-radius:14px!important;background:rgba(255,255,255,.035)!important}
+.snd-list [aria-pressed="true"]{border-color:var(--accent-line)!important;background:var(--accent-soft)!important}
+#gear{border-radius:14px!important}
+.popover{border:1px solid var(--hair-2)!important;border-radius:20px!important;background:rgba(10,20,25,.97)!important;box-shadow:0 24px 80px rgba(0,0,0,.5)!important;backdrop-filter:blur(24px)}
+.spark-fab{border:1px solid rgba(192,255,225,.32)!important;background:linear-gradient(130deg,#8be2bd,#4cae91 65%,#4a8c9a)!important;color:#071a15!important;box-shadow:0 12px 40px rgba(56,175,132,.3),0 0 0 7px rgba(128,216,180,.055)!important;font-weight:800!important;letter-spacing:-.025em;animation:sparkLift 5s ease-in-out infinite}
+.spark-fab .spark-orb{background:rgba(5,31,23,.13)!important;color:#073124!important}
+@keyframes sparkLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.spark-scrim{background:rgba(1,8,12,.64)!important;backdrop-filter:blur(7px)}
+.spark-drawer{background:linear-gradient(155deg,#102229,#0a151c 65%,#0c1b20)!important;border-left:1px solid rgba(128,216,180,.18)!important;box-shadow:-25px 0 90px rgba(0,0,0,.5)!important}
+.spark-head{background:rgba(8,20,25,.78)!important;border-bottom:1px solid var(--hair)!important;backdrop-filter:blur(20px)}
+.spark-orb{box-shadow:0 0 30px rgba(128,216,180,.18)}
+.spark-box{box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.spark-tabs{border-bottom:1px solid var(--hair)!important}
+.spark-tabs [aria-selected="true"]{color:var(--accent-hi)!important;border-color:var(--accent)!important}
+.spark-answer,.spark-output{border:1px solid rgba(128,216,180,.18)!important;border-radius:16px!important;background:rgba(128,216,180,.055)!important;padding:16px!important}
+.spark-subject-list{border-radius:13px;overflow:hidden}
+.spark-subject-list button[aria-selected="true"]{background:var(--accent-soft)!important;color:var(--accent-hi)!important}
+::selection{background:rgba(128,216,180,.28);color:#fff}
+@media(max-width:760px){
+ .wrap{width:min(100% - 24px,620px);padding:20px 0 92px}
+ header{align-items:flex-start;padding-bottom:18px}
+ .head-right{justify-content:flex-start}
+ .tile{padding:17px!important;border-radius:21px!important}
+ .goal{align-items:stretch;flex-direction:column;gap:8px}
+ .quotebar{min-height:unset}
+ .qtext{font-size:21px}
+ .spark-fab{right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important}
+ .spark-drawer{width:min(100%,540px)!important}
+}
+@media(prefers-reduced-motion:reduce){.spark-fab{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -733,7 +833,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     </div>
     <div class="head-right">
       <button type="button" class="pill-stat" id="profilePill">Guest</button>
-      <div class="pill-stat"><b id="sessionCount">0</b><span id="sessionCountLabel">sessions</span></div>
+      <div class="pill-stat"><b id="sessionCount">0</b>sessions</div>
       <div class="daily" id="daily" role="img" aria-label="Daily study progress">
         <svg viewBox="0 0 30 30" aria-hidden="true"><circle class="rt" cx="15" cy="15" r="12"/><circle class="rb" id="dailyRing" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="75.4"/></svg>
         <span id="dailyText"></span>
@@ -747,8 +847,8 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
             <span class="set-label" id="siteLanguageLabel">Website language</span>
             <div class="seg" role="group" aria-label="Website language">
               <button type="button" class="sm" id="siteLangEnglish" aria-pressed="true">English</button>
-              <button type="button" class="sm" id="siteLangArabic" aria-pressed="false">العربية الفصحى</button>
-              <button type="button" class="sm" id="siteLangSudanese" aria-pressed="false">العربية السودانية</button>
+              <button type="button" class="sm" id="siteLangArabic" aria-pressed="false">العربية</button>
+              <button type="button" class="sm" id="siteLangSudanese" aria-pressed="false">السوداني</button>
             </div>
           </div>
           <div class="set-row">
@@ -799,8 +899,8 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
       <div class="qactions">
         <div class="quote-language-switch" role="group" aria-label="Quote language">
           <button type="button" class="sm" id="quoteLangEnglish" aria-pressed="true">English</button>
-          <button type="button" class="sm" id="quoteLangArabic" aria-pressed="false">العربية الفصحى</button>
-          <button type="button" class="sm" id="quoteLangSudanese" aria-pressed="false">العربية السودانية</button>
+          <button type="button" class="sm" id="quoteLangArabic" aria-pressed="false">العربية</button>
+          <button type="button" class="sm" id="quoteLangSudanese" aria-pressed="false">السوداني</button>
         </div>
         <button type="button" class="icon" id="editQuote" aria-label="Write your own quote or mantra" aria-expanded="false" title="Write your own">&#9998;</button>
         <button type="button" id="nextQuote">Shuffle</button>
@@ -886,7 +986,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     </section>
 
     <section class="tile s5 t-tasks" aria-label="Tasks">
-      <div class="tile-head"><h2 id="thisSessionTitle">This session</h2><span class="sub" id="taskCount"></span></div>
+      <div class="tile-head"><h2>This session</h2><span class="sub" id="taskCount"></span></div>
       <form class="add" id="taskForm" autocomplete="off">
         <input type="text" id="taskInput" maxlength="120" placeholder="Add a task" aria-label="New task">
         <button type="submit">Add</button>
@@ -896,7 +996,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     </section>
 
     <section class="tile s7" aria-label="Scratchpad">
-      <div class="tile-head"><h2 id="scratchpadTitle">Scratchpad</h2></div>
+      <div class="tile-head"><h2>Scratchpad</h2></div>
       <textarea id="notes" aria-label="Scratchpad notes" placeholder="Notes go here. So do the thoughts that keep pulling you away: write them down and come back to them after."></textarea>
       <div class="notes-foot">
         <span class="sub" id="noteCount"></span><span class="grow"></span>
@@ -957,7 +1057,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  <div class="spark-body">
   <div class="spark-language-box" id="sparkLanguageBox" aria-label="Spark language">
    <div class="spark-language-copy"><b id="sparkLanguageQuestion">Would you like Spark in English or Sudanese Arabic?</b><small id="sparkLanguageHint">Choose a language. Built-in study tools work offline; live research and translation need internet.</small></div>
-   <div class="spark-language-buttons" role="group" aria-label="Choose Spark language"><button type="button" class="sm" id="sparkLangEnglish" aria-pressed="false">English</button><button type="button" class="sm" id="sparkLangArabic" aria-pressed="false">العربية الفصحى</button><button type="button" class="sm" id="sparkLangSudanese" aria-pressed="false">العربية السودانية</button></div>
+   <div class="spark-language-buttons" role="group" aria-label="Choose Spark language"><button type="button" class="sm" id="sparkLangEnglish" aria-pressed="false">English</button><button type="button" class="sm" id="sparkLangArabic" aria-pressed="false">العربية</button><button type="button" class="sm" id="sparkLangSudanese" aria-pressed="false">السوداني</button></div>
   </div>
   <div class="spark-topcontrols">
    <div class="spark-pref"><span class="spark-pref-label">Difficulty level</span><div class="seg spark-level" role="group" aria-label="Difficulty level"><button type="button" id="sparkSimple" aria-pressed="true">Simple / Everyday</button><button type="button" id="sparkAdvanced" aria-pressed="false">Advanced / Specialist</button></div></div>
@@ -1008,14 +1108,6 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eTitle">
     <h2 id="eTitle">Welcome to Study Desk</h2>
     <p class="lead">Start right away, or keep your own saved workspace. Everything stays in this browser.</p>
-    <div class="field language-start" style="margin:14px 0" aria-label="Choose website language">
-      <span class="lbl" id="entryLanguageLabel">Choose your language / اختار لغتك</span>
-      <div class="seg viewseg" role="group" aria-labelledby="entryLanguageLabel">
-        <button type="button" class="sm" id="entryLangEnglish" aria-pressed="true">English</button>
-        <button type="button" class="sm" id="entryLangArabic" aria-pressed="false">العربية الفصحى</button>
-        <button type="button" class="sm" id="entryLangSudanese" aria-pressed="false">العربية السودانية</button>
-      </div>
-    </div>
     <button type="button" class="primary reveal" id="eGuest">Continue as Guest</button>
     <form id="eForm" autocomplete="off">
       <div class="field">
@@ -1091,14 +1183,6 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wTitle">
     <h2 id="wTitle">Let's set up your session</h2>
     <p class="lead">Three quick questions. Everything stays in this browser.</p>
-    <div class="field language-start" style="margin:14px 0" aria-label="Choose website language">
-      <span class="lbl" id="welcomeLanguageLabel">Website language</span>
-      <div class="seg viewseg" role="group" aria-labelledby="welcomeLanguageLabel">
-        <button type="button" class="sm" id="welcomeLangEnglish" aria-pressed="true">English</button>
-        <button type="button" class="sm" id="welcomeLangArabic" aria-pressed="false">العربية الفصحى</button>
-        <button type="button" class="sm" id="welcomeLangSudanese" aria-pressed="false">العربية السودانية</button>
-      </div>
-    </div>
     <form id="wForm" autocomplete="off">
       <div class="field" id="wNameField">
         <label for="wName">What's your name or nickname?</label>
@@ -1529,15 +1613,7 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
   var timeEl = $("time"), barEl = $("bar"), dialEl = $("dial"), labelEl = $("modeLabel");
   var startBtn = $("startPause"), nudgeEl = $("nudge");
   var modeBtns = document.querySelectorAll("[data-mode]");
-  function timerTip(key){
-    var tips={
-      en:{low:'Low motivation? Press “Just 5 minutes” and stop when it ends if you want.',break:'Step away from the screen. Get some water, stretch, or look out the window.',quick:'Five minutes. That is the whole deal. Begin with the easiest bit.',focus:'Heads down. One task at a time.',breakDone:'Break is over. Ready when you are.',quickDone:'Five minutes done. You started, and that was the hard part. Keep going?',stop:'Good. That counts. Come back whenever.',sessionDone:'Session finished. Take five.'},
-      ar:{low:'هل تشعر بقلة الحافز؟ اضغط على «خمس دقائق فقط» وابدأ، ثم قرر إن كنت تريد المتابعة أم التوقف.',break:'ابتعد عن الشاشة قليلاً. اشرب بعض الماء، وتمدد، أو انظر من النافذة.',quick:'خمس دقائق فقط. ابدأ بأسهل جزء، فهذا كل ما عليك فعله الآن.',focus:'ركّز على مهمة واحدة في كل مرة.',breakDone:'انتهت الاستراحة. يمكنك المتابعة عندما تكون مستعداً.',quickDone:'انتهت الدقائق الخمس. لقد بدأت، وهذه كانت أصعب خطوة. هل تريد المتابعة؟',stop:'جيد، هذا يُحسب لك. يمكنك العودة متى شئت.',sessionDone:'انتهت جلسة التركيز. خذ استراحة قصيرة.'},
-      sd:{low:'ما عندك حماس؟ اضغط «خمس دقايق بس» وابدأ، وبعدها قرر تواصل ولا توقف.',break:'أبعد من الشاشة شوية. أشرب موية، واتمدد، أو أطلع من الشباك.',quick:'خمس دقايق بس. ابدأ بأسهل حاجة، ودا كل المطلوب منك هسي.',focus:'ركّز في مهمة واحدة كل مرة.',breakDone:'الراحة انتهت. جاهز تواصل متين ما تكون مستعد.',quickDone:'الخمس دقايق خلصت. إنت بدأت، ودي كانت أصعب خطوة. داير تواصل؟',stop:'تمام، كدا برضو إنجاز. أرجع متين ما داير.',sessionDone:'جلسة التركيز خلصت. أرتاح شوية.'}
-    };
-    var lang=(typeof siteLanguage!=='undefined'&&siteLanguage)?siteLanguage:'en';return (tips[lang]||tips.en)[key]||tips.en[key];
-  }
-  var DEFAULT_NUDGE = timerTip('low');
+  var DEFAULT_NUDGE = "Low motivation? Press “Just 5 minutes” and stop when it ends if you want.";
   var kind = "focus";          // focus | break | quick
   var total = FS(), remaining = FS(), endAt = null, ticker = null, running = false, label = "Focus";
 
@@ -1559,7 +1635,8 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
     ctx();
     running = true; endAt = Date.now() + remaining*1000;
     ticker = setInterval(tick, 250);
-    nudgeEl.textContent = timerTip(kind === "break" ? "break" : (kind === "quick" ? "quick" : "focus"));
+    nudgeEl.textContent = kind === "break" ? "Step away from the screen. Water, stretch, window." :
+      (kind === "quick" ? "Five minutes. That's the entire deal. Begin with the easiest bit." : "Heads down. One task at a time.");
     render();
   }
   function pause(){ remaining = Math.max(0, (endAt - Date.now())/1000); stop(); render(); }
@@ -1574,31 +1651,31 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
     if (was !== "break") sleepFade();
     if (was === "break"){
       setTimer("focus", FS(), "Focus");
-      nudgeEl.textContent = timerTip("breakDone");
+      nudgeEl.textContent = "Break's over. Ready when you are.";
       return;
     }
     state.sessions++; addMinutes(mins); renderSessions();
     if (was === "quick"){
       setTimer("focus", FS(), "Focus");
-      nudgeEl.innerHTML = timerTip("quickDone") +
+      nudgeEl.innerHTML = "Five minutes done. You started, and that was the hard part. Keep going?" +
         '<div class="row"><button type="button" class="primary" id="goOn">Keep going, 20 more</button><button type="button" id="stopHere">Stop here</button></div>';
       $("goOn").addEventListener("click", function(){ setTimer("focus", 1200, "Keep going"); start(); resumeAfterSleep(); });
-      $("stopHere").addEventListener("click", function(){ nudgeEl.textContent = timerTip("stop"); });
+      $("stopHere").addEventListener("click", function(){ nudgeEl.textContent = "Good. That counts. Come back whenever."; });
     } else {
       setTimer("break", BS(), "Break");
-      nudgeEl.textContent = timerTip("sessionDone");
+      nudgeEl.textContent = "Session finished. Take five.";
     }
   }
   startBtn.addEventListener("click", function(){ running ? pause() : start(); });
   $("reset").addEventListener("click", function(){
     var t = (label === "Keep going") ? 1200 : (kind === "focus" ? FS() : kind === "break" ? BS() : 300);
-    setTimer(kind, t, label); nudgeEl.textContent = timerTip("low");
+    setTimer(kind, t, label); nudgeEl.textContent = DEFAULT_NUDGE;
   });
   modeBtns.forEach(function(b){
     b.addEventListener("click", function(){
       if (b.dataset.mode === "focus") setTimer("focus", FS(), "Focus");
       else setTimer("break", BS(), "Break");
-      nudgeEl.textContent = timerTip("low");
+      nudgeEl.textContent = DEFAULT_NUDGE;
     });
   });
   $("quick").addEventListener("click", function(){ setTimer("quick", 300, "Just 5 minutes"); start(); });
@@ -1616,13 +1693,12 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
   }
   function paintStats(){
     var c = counts();
-    var lang=(typeof siteLanguage!=='undefined'&&siteLanguage)?siteLanguage:'en';
-    var words=lang==='sd'?{empty:'أضف أول بطاقة تحت',score:'النتيجة',got:'عرفتها',review:'مراجعة',done:'الجولة خلصت: ',of:' من ',right:' صحيحة. أعد الجولة عشان تبدأ من جديد.',how:'أديت كيف؟',recall:'حاول تتذكر الإجابة أول، بعدين أظهرها.'}:lang==='ar'?{empty:'أضف بطاقتك الأولى أدناه',score:'النتيجة',got:'أعرفها',review:'مراجعة',done:'اكتملت الجولة: ',of:' من ',right:' إجابة صحيحة. أعد الجولة للبدء من جديد.',how:'كيف كان أداؤك؟',recall:'حاول تذكّر الإجابة أولاً، ثم اكشفها.'}:{empty:'Add your first card below',score:'Score',got:'Got it',review:'Review',done:'Round complete: ',of:' of ',right:' right. Restart to go again.',how:'How did you do?',recall:'Recall the answer first, then reveal it'};
-    if (!c.n){ scoreEl.textContent = ""; scoreBar.style.width = "0%"; hintEl.textContent = words.empty; return; }
+    if (!c.n){ scoreEl.textContent = ""; scoreBar.style.width = "0%"; hintEl.textContent = "Add your first card below"; return; }
     var pct = Math.round(c.got / c.n * 100);
-    scoreEl.innerHTML = words.score+" <b>" + c.got + " / " + c.n + "</b> (" + pct + "%)" + '<span class="cnt">'+words.got+' <b>' + c.got + '</b></span><span class="cnt">'+words.review+' <b>' + c.rev + "</b></span>";
+    scoreEl.innerHTML = "Score <b>" + c.got + " / " + c.n + "</b> (" + pct + "%)" + '<span class="cnt">Got it <b>' + c.got + '</b></span><span class="cnt">Review <b>' + c.rev + "</b></span>";
     scoreBar.style.width = pct + "%";
-    hintEl.textContent = (c.got + c.rev === c.n) ? words.done + c.got + words.of + c.n + words.right : (flipped ? words.how : words.recall);
+    hintEl.textContent = (c.got + c.rev === c.n) ? "Round complete: " + c.got + " of " + c.n + " right. Restart to go again."
+      : (flipped ? "How did you do?" : "Recall the answer first, then reveal it");
   }
   function syncControls(){
     var n = state.cards.length;
@@ -1643,16 +1719,16 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
   function paintCard(){
     var n = state.cards.length;
     if (!n){
-      qText.textContent = (siteLanguage==='sd'?"لسه ما في بطاقات. أضف سؤال وإجابة تحت.":siteLanguage==='ar'?"لا توجد بطاقات بعد. أضف سؤالاً وإجابة أدناه.":"No cards yet. Add a question and an answer below.");
+      qText.textContent = "No cards yet. Add a question and an answer below.";
       aText.textContent = "";
       dotF.className = "dot"; dotB.className = "dot";
-      metaEl.textContent = siteLanguage==='sd'?"مافي بطاقات":siteLanguage==='ar'?"مجموعة البطاقات فارغة":"Empty deck";
+      metaEl.textContent = "Empty deck";
     } else {
       var c = state.cards[idx];
       qText.textContent = c.q; aText.textContent = c.a;
       var cls = "dot" + (c.status === "got" ? " got" : c.status === "review" ? " review" : "");
       dotF.className = cls; dotB.className = cls;
-      metaEl.textContent = (siteLanguage==='sd'?"البطاقة ":siteLanguage==='ar'?"البطاقة ":"Card ") + (idx+1) + (siteLanguage==='sd'?" من ":siteLanguage==='ar'?" من ":" of ") + n;
+      metaEl.textContent = "Card " + (idx+1) + " of " + n;
     }
     syncControls();
   }
@@ -1816,7 +1892,7 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
   }
   function paintPlayer(){
     $("sndName").textContent = SCAPES[cur].n;
-    $("sndSub").textContent = siteLanguage==='sd'?(snd.playing?"شغّال":(snd.slept?"الصوت خف وانتهت جلسة التركيز.":(snd.started?"واقف مؤقت":"اضغط تشغيل عشان تبدأ"))):siteLanguage==='ar'?(snd.playing?"قيد التشغيل":(snd.slept?"تلاشى الصوت. انتهت جلسة التركيز.":(snd.started?"متوقف مؤقتاً":"اضغط تشغيل للبدء"))):(snd.playing?"Playing":(snd.slept?"Faded out. Focus session complete.":(snd.started?"Paused":"Tap play to begin")));
+    $("sndSub").textContent = snd.playing ? "Playing" : (snd.slept ? "Faded out. Focus session complete." : (snd.started ? "Paused" : "Tap play to begin"));
     $("btnPlay").innerHTML = snd.playing ? ICON.pause : ICON.play;
     $("btnPlay").setAttribute("aria-label", snd.playing ? "Pause" : "Play");
     document.querySelectorAll(".scape").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.scape === SCAPES[cur].id)); });
@@ -2073,15 +2149,15 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
     var m = todayMins(), g = state.dailyGoal, pct = Math.min(1, m / g);
     $("dailyRing").style.strokeDashoffset = 75.4 * (1 - pct);
     var t = $("dailyText");
-    t.innerHTML = "<b>" + m + "</b> / " + g + " " + (siteLanguage==='sd'?"دقيقة اليوم":siteLanguage==='ar'?"دقيقة اليوم":"mins today");
-    $("daily").setAttribute("aria-label", siteLanguage==='en'?(m + " of " + g + " minutes studied today" + (m >= g ? ", goal reached" : "")):(m + " من " + g + " دقيقة مذاكرة اليوم" + (m >= g ? "، تم تحقيق الهدف" : "")));
+    t.innerHTML = "<b>" + m + "</b> / " + g + " mins today";
+    $("daily").setAttribute("aria-label", m + " of " + g + " minutes studied today" + (m >= g ? ", goal reached" : ""));
   }
   function renderIdentity(){
-    $("greeting").textContent = state.name ? (siteLanguage==='sd'?"يلا نركّز، "+state.name+".":siteLanguage==='ar'?"حان وقت التركيز، "+state.name+".":"Ready to lock in, " + state.name + ".") : "Late Desk";
+    $("greeting").textContent = state.name ? "Ready to lock in, " + state.name + "." : "Late Desk";
     var n = Math.max(1, Math.ceil(state.dailyGoal / state.focusMin));
     var bits = [];
-    if (state.topic) bits.push(siteLanguage==='sd'?"بتذاكر "+state.topic+".":siteLanguage==='ar'?"تدرس "+state.topic+".":"Studying " + state.topic + ".");
-    bits.push(siteLanguage==='sd'?"الهدف "+fmtDur(state.dailyGoal)+"، يعني تقريباً "+n+" جلسة تركيز.":siteLanguage==='ar'?"الهدف "+fmtDur(state.dailyGoal)+"، أي نحو "+n+" جلسة تركيز.":"Goal " + fmtDur(state.dailyGoal) + ", about " + n + " focus session" + (n === 1 ? "" : "s") + ".");
+    if (state.topic) bits.push("Studying " + state.topic + ".");
+    bits.push("Goal " + fmtDur(state.dailyGoal) + ", about " + n + " focus session" + (n === 1 ? "" : "s") + ".");
     $("topicLine").textContent = bits.join(" ");
     renderProfile();
   }
@@ -2593,30 +2669,24 @@ Character cannot be developed in ease and quiet.|Helen Keller`).trim().split("\n
  var SITE_LANGUAGE_KEY='lateDesk.siteLanguage.v1',siteLanguage='en';
  try{var storedSiteLanguage=localStorage.getItem(SITE_LANGUAGE_KEY);if(storedSiteLanguage==='ar'||storedSiteLanguage==='sd')siteLanguage=storedSiteLanguage}catch(e){}
  var SITE_TEXT={
-  en:{label:'Website language',sessions:'sessions',goalButton:"Set Today's Goal",front:'Front · Tap or Space to flip',back:'Back · Answer',show:'Show answer',hide:'Hide answer',previous:'Previous',reviewAgain:'Review again',gotIt:'Got it',next:'Next',question:'Question (front)',answer:'Answer (back)',addCard:'Add card',deleteCard:'Delete this card',restartRound:'Restart round',thisSession:'This session',addTask:'Add a task',add:'Add',clearFinished:'Clear finished',scratchpad:'Scratchpad',notesPlaceholder:'Notes go here. So do the thoughts that keep pulling you away: write them down and come back to them after.',copyNotes:'Copy notes',clear:'Clear',layout:'Layout',atmosphere:'Atmosphere',cursor:'Cursor glow',surface:'Surface color:',accent:'Accent color:',timers:'Timers (minutes)',goal:'Why I’m doing this',flashcards:'Flashcards',focus:'Focus',break:'Break',start:'Start',pause:'Pause',reset:'Reset',quick:'Just 5 minutes',sound:'Focus Soundscapes',music:'My Music',scapes:'Soundscapes',volume:'Volume',shuffle:'Shuffle',cardOf:'Card',ofCards:'of',emptyDeck:'Empty deck',noCards:'No cards yet. Add a question and an answer below.',today:'mins today',dailyAria:'minutes studied today',goalReached:'goal reached',playing:'Playing',paused:'Paused',tapPlay:'Tap play to begin',faded:'Faded out. Focus session complete.',focusDone:'Focus session complete.',guest:'Guest',settings:'Settings',on:'On',off:'Off',sleepOn:'Sleep timer: On',sleepOff:'Sleep timer: Off',removePlayer:'Remove player',saved:'Saved',word:'words',character:'characters',taskDone:'done'},
-  ar:{label:'لغة الموقع',sessions:'جلسات',goalButton:'حدّد هدف اليوم',front:'الوجه الأمامي · اضغط أو استخدم المسافة للقلب',back:'الوجه الخلفي · الإجابة',show:'أظهر الإجابة',hide:'إخفاء الإجابة',previous:'السابق',reviewAgain:'راجع مرة أخرى',gotIt:'عرفتها',next:'التالي',question:'السؤال (الأمام)',answer:'الإجابة (الخلف)',addCard:'أضف بطاقة',deleteCard:'احذف هذه البطاقة',restartRound:'أعد الجولة',thisSession:'هذه الجلسة',addTask:'أضف مهمة',add:'إضافة',clearFinished:'مسح المهام المكتملة',scratchpad:'الملاحظات',notesPlaceholder:'اكتب ملاحظاتك هنا، وكذلك الأفكار التي تشتتك. دوّنها وعد إليها لاحقاً.',copyNotes:'نسخ الملاحظات',clear:'مسح',layout:'التخطيط',atmosphere:'الأجواء',cursor:'توهج المؤشر',surface:'لون الخلفية:',accent:'لون التمييز:',timers:'المؤقتات (بالدقائق)',goal:'لماذا أدرس',flashcards:'بطاقات المراجعة',focus:'تركيز',break:'استراحة',start:'ابدأ',pause:'إيقاف مؤقت',reset:'إعادة ضبط',quick:'خمس دقائق فقط',sound:'أصوات التركيز',music:'موسيقاي',scapes:'الأصوات المحيطة',volume:'مستوى الصوت',shuffle:'تغيير',cardOf:'البطاقة',ofCards:'من',emptyDeck:'مجموعة البطاقات فارغة',noCards:'لا توجد بطاقات بعد. أضف سؤالاً وإجابة أدناه.',today:'دقيقة اليوم',dailyAria:'دقيقة مذاكرة اليوم',goalReached:'تم تحقيق الهدف',playing:'قيد التشغيل',paused:'متوقف مؤقتاً',tapPlay:'اضغط تشغيل للبدء',faded:'تلاشى الصوت. انتهت جلسة التركيز.',focusDone:'انتهت جلسة التركيز.',guest:'زائر',settings:'الإعدادات',on:'مفعّل',off:'متوقف',sleepOn:'مؤقت النوم: مفعّل',sleepOff:'مؤقت النوم: متوقف',removePlayer:'إزالة المشغّل',saved:'تم الحفظ',word:'كلمة',character:'حرف',taskDone:'مكتملة'},
-  sd:{label:'لغة الموقع',sessions:'جلسات',goalButton:'حدّد هدف اليوم',front:'الوجه الأمامي · أضغط أو استخدم المسافة عشان أقلب',back:'الوجه التاني · الإجابة',show:'أظهر الإجابة',hide:'أخفي الإجابة',previous:'القبل',reviewAgain:'راجع تاني',gotIt:'عرفتها',next:'البعدو',question:'السؤال (قدّام)',answer:'الإجابة (ورا)',addCard:'أضف بطاقة',deleteCard:'أمسح البطاقة دي',restartRound:'أبدأ الجولة من جديد',thisSession:'الجلسة دي',addTask:'أضف مهمة',add:'أضف',clearFinished:'أمسح المكتمل',scratchpad:'الملاحظات',notesPlaceholder:'اكتب ملاحظاتك هنا، وأي أفكار بتشتتك. دوّنها وارجع ليها بعدين.',copyNotes:'انسخ الملاحظات',clear:'أمسح',layout:'التخطيط',atmosphere:'الأجواء',cursor:'توهج المؤشر',surface:'لون الخلفية:',accent:'لون التمييز:',timers:'المؤقتات (بالدقائق)',goal:'أنا بذاكر عشان شنو',flashcards:'بطاقات المراجعة',focus:'تركيز',break:'راحة',start:'ابدأ',pause:'وقف مؤقت',reset:'إعادة ضبط',quick:'خمس دقايق بس',sound:'أصوات التركيز',music:'موسيقاي',scapes:'الأصوات المحيطة',volume:'الصوت',shuffle:'غيّر',cardOf:'البطاقة',ofCards:'من',emptyDeck:'مافي بطاقات',noCards:'لسه ما في بطاقات. أضف سؤال وإجابة تحت.',today:'دقيقة اليوم',dailyAria:'دقيقة مذاكرة اليوم',goalReached:'حققت الهدف',playing:'شغّال',paused:'واقف مؤقت',tapPlay:'اضغط تشغيل عشان تبدأ',faded:'الصوت خف وانتهت جلسة التركيز.',focusDone:'جلسة التركيز خلصت.',guest:'زائر',settings:'الإعدادات',on:'شغّال',off:'واقف',sleepOn:'مؤقت النوم: شغّال',sleepOff:'مؤقت النوم: واقف',removePlayer:'أزل المشغّل',saved:'اتحفظت',word:'كلمة',character:'حرف',taskDone:'مخلّصة'}
+  en:{label:'Website language',layout:'Layout',atmosphere:'Atmosphere',cursor:'Cursor glow',surface:'Surface color:',accent:'Accent color:',timers:'Timers (minutes)',goal:'Why I’m doing this',flashcards:'Flashcards',focus:'Focus',break:'Break',start:'Start',pause:'Pause',reset:'Reset',quick:'Just 5 minutes',sound:'Focus Soundscapes',music:'My Music',scapes:'Soundscapes',volume:'Volume',shuffle:'Shuffle'},
+  ar:{label:'لغة الموقع',layout:'التخطيط',atmosphere:'الأجواء',cursor:'توهج المؤشر',surface:'لون الخلفية:',accent:'لون التمييز:',timers:'المؤقتات (بالدقائق)',goal:'لماذا أدرس',flashcards:'بطاقات المراجعة',focus:'تركيز',break:'استراحة',start:'ابدأ',pause:'إيقاف مؤقت',reset:'إعادة ضبط',quick:'خمس دقائق فقط',sound:'أصوات التركيز',music:'موسيقاي',scapes:'الأصوات المحيطة',volume:'مستوى الصوت',shuffle:'تغيير'},
+  sd:{label:'لغة الموقع',layout:'التخطيط',atmosphere:'الأجواء',cursor:'توهج المؤشر',surface:'لون الخلفية:',accent:'لون التمييز:',timers:'المؤقتات (بالدقائق)',goal:'أنا بذاكر عشان شنو',flashcards:'بطاقات المراجعة',focus:'تركيز',break:'راحة',start:'ابدأ',pause:'وقف مؤقت',reset:'إعادة ضبط',quick:'خمس دقايق بس',sound:'أصوات التركيز',music:'موسيقاي',scapes:'الأصوات المحيطة',volume:'الصوت',shuffle:'غيّر'}
  };
  function applySiteLanguage(){
   var lang=siteLanguage,dict=SITE_TEXT[lang]||SITE_TEXT.en,rtl=lang!=='en';
   document.documentElement.lang=rtl?'ar':'en';document.documentElement.dir=rtl?'rtl':'ltr';
   var put=function(id,value){var el=$(id);if(el)el.textContent=value};put('siteLanguageLabel',dict.label);
-  put('sessionCountLabel',dict.sessions);put('personalize',dict.goalButton);put('thisSessionTitle',dict.thisSession);put('scratchpadTitle',dict.scratchpad);put('showAns',dict.show);put('prevCard',dict.previous);put('review',dict.reviewAgain);put('gotIt',dict.gotIt);put('nextCard',dict.next);put('delCard',dict.deleteCard);put('resetMarks',dict.restartRound);put('clearDone',dict.clearFinished);put('copyNotes',dict.copyNotes);put('clearNotes',dict.clear);var cq=$('cardQ'),ca=$('cardA'),ti=$('taskInput');if(cq){cq.placeholder=dict.question;cq.setAttribute('aria-label',dict.question)}if(ca){ca.placeholder=dict.answer;ca.setAttribute('aria-label',dict.answer)}if(ti){ti.placeholder=dict.addTask;ti.setAttribute('aria-label',dict.addTask)}var cf=$('cardForm');if(cf){var cb=cf.querySelector('button[type=submit]');if(cb)cb.textContent=dict.addCard}var tf=$('taskForm');if(tf){var tb=tf.querySelector('button[type=submit]');if(tb)tb.textContent=dict.add}var ftag=$('dotFront');if(ftag&&ftag.parentElement){var t=ftag.parentElement.querySelector('.tag');if(t)t.textContent=dict.front}var btag=$('dotBack');if(btag&&btag.parentElement){var t2=btag.parentElement.querySelector('.tag');if(t2)t2.textContent=dict.back}var notes=$('notes');if(notes)notes.placeholder=dict.notesPlaceholder;
   var settings=$('pop');if(settings){var labels=settings.querySelectorAll('.set-label'),vals=[dict.layout,dict.atmosphere,dict.cursor,dict.surface,dict.accent,dict.timers];labels.forEach(function(el,i){if(!vals[i])return;if(i===3){var a=$('themeName');el.textContent=vals[i]+' ';if(a)el.appendChild(a)}else if(i===4){var b=$('accentName');el.textContent=vals[i]+' ';if(b)el.appendChild(b)}else el.textContent=vals[i]})}
   var goal=$('goal');if(goal){var gl=goal.previousElementSibling;if(gl)gl.textContent=dict.goal;goal.placeholder=lang==='en'?'The exam, the goal, the person you’re proving right…':(lang==='sd'?'الامتحان أو الهدف الداير توصّل ليهو…':'الامتحان أو الهدف الذي تسعى إليه…')}
   var deck=$('deck');if(deck){var h=deck.querySelector('.tile-head h2');if(h)h.textContent=dict.flashcards}
   put('mFocus',dict.focus+' 25');put('mBreak',dict.break+' 5');put('modeLabel',dict.focus);put('reset',dict.reset);put('quick',dict.quick);put('nextQuote',dict.shuffle);
   var audio=document.querySelector('.t-audio');if(audio){var h=audio.querySelector('.tile-head h2');if(h)h.textContent=dict.sound;var my=audio.querySelector('.music .ah');if(my)my.textContent=dict.music;var sc=audio.querySelectorAll(':scope > .ah');if(sc.length)sc[0].textContent=dict.scapes;var vl=audio.querySelector('label[for="sndVol"]');if(vl)vl.textContent=dict.volume}
-  var extra={en:{reason:'Why I’m doing this',timer:'Timer mode',settings:'Settings',on:'On',off:'Off',remove:'Remove player',soundHint:'Tap play to begin',sleep:'Sleep timer: On',sleepOff:'Sleep timer: Off',musicNote:'Music players pause when your phone locks or you leave the app. The soundscapes below keep playing.',sleepNote:'Fades the sound out when your focus timer ends.',footer:'Made in your browser, so there is nothing to upload or download. It keeps playing when you switch apps or lock your phone. If your phone pauses it anyway, tap Play again.',volume:'Volume',card:'Card',empty:'Empty deck',daily:'mins today'},ar:{reason:'لماذا أدرس',timer:'وضع المؤقت',settings:'الإعدادات',on:'مفعّل',off:'متوقف',remove:'إزالة المشغّل',soundHint:'اضغط تشغيل للبدء',sleep:'مؤقت النوم: مفعّل',sleepOff:'مؤقت النوم: متوقف',musicNote:'قد تتوقف مشغلات الموسيقى عند قفل الهاتف أو مغادرة التطبيق. أما الأصوات المحيطة أدناه فتستمر في العمل.',sleepNote:'ينخفض الصوت تدريجياً عند انتهاء مؤقت التركيز.',footer:'يعمل هذا في متصفحك، ولا تحتاج إلى رفع أو تنزيل أي ملفات. قد يتوقف الصوت إذا أوقفه الهاتف؛ اضغط تشغيل مرة أخرى.',volume:'مستوى الصوت',card:'البطاقة',empty:'مجموعة البطاقات فارغة',daily:'دقيقة اليوم'},sd:{reason:'أنا بذاكر عشان شنو',timer:'وضع المؤقت',settings:'الإعدادات',on:'شغّال',off:'واقف',remove:'أزل المشغّل',soundHint:'اضغط تشغيل عشان تبدأ',sleep:'مؤقت النوم: شغّال',sleepOff:'مؤقت النوم: واقف',musicNote:'مشغلات الموسيقى ممكن توقف لو قفلت تلفونك أو طلعت من الصفحة. الأصوات المحيطة تحت بتواصل شغالة.',sleepNote:'الصوت بيخف تدريجياً لما مؤقت التركيز ينتهي.',footer:'كل شي بشتغل في المتصفح، وما محتاج ترفع أو تنزّل ملفات. لو التلفون وقف الصوت، اضغط تشغيل تاني.',volume:'الصوت',card:'البطاقة',empty:'مافي بطاقات',daily:'دقيقة اليوم'}}[lang]||{};
-  var reasonLabel=document.querySelector('.tile.goal label[for="goal"]');if(reasonLabel)reasonLabel.textContent=extra.reason;var timerGroup=document.querySelector('.t-timer [aria-label="Timer mode"]');if(timerGroup)timerGroup.setAttribute('aria-label',extra.timer);var gear=$('gear');if(gear){gear.title=extra.settings;gear.setAttribute('aria-label',extra.settings)}var spot=$('spotBtn');if(spot)spot.textContent=(spot.getAttribute('aria-pressed')==='true'?extra.on:extra.off);var musicNote=document.querySelector('.music .note');if(musicNote)musicNote.textContent=extra.musicNote;var sleepNote=document.querySelector('.sleeprow .sub');if(sleepNote)sleepNote.textContent=extra.sleepNote;var footer=document.querySelector('.t-audio > p.note:last-child');if(footer)footer.textContent=extra.footer;var sleep=$('sleepToggle');if(sleep)sleep.textContent=sleep.getAttribute('aria-checked')==='true'?extra.sleep:extra.sleepOff;var remove=$('embedClear');if(remove)remove.textContent=extra.remove;var daily=$('dailyText');if(daily){var mm=todayMins();daily.innerHTML='<b>'+mm+'</b> / '+state.dailyGoal+' '+extra.daily}
   [['siteLangEnglish','en'],['siteLangArabic','ar'],['siteLangSudanese','sd']].forEach(function(x){var b=$(x[0]);if(b)b.setAttribute('aria-pressed',lang===x[1]?'true':'false')});
-  syncStartLanguageButtons();if(nudgeEl&&!running)nudgeEl.textContent=timerTip('low');if(typeof paintStats==='function')paintStats();if(typeof renderIdentity==='function')renderIdentity();if(typeof renderDaily==='function')renderDaily();setQuoteLanguage(lang);if(typeof setSparkLanguage==='function')setSparkLanguage(lang);
+  setQuoteLanguage(lang);if(typeof setSparkLanguage==='function')setSparkLanguage(lang);
  }
  function setSiteLanguage(lang){siteLanguage=(lang==='ar'||lang==='sd')?lang:'en';try{localStorage.setItem(SITE_LANGUAGE_KEY,siteLanguage)}catch(e){}applySiteLanguage()}
  $('siteLangEnglish').addEventListener('click',function(){setSiteLanguage('en')});$('siteLangArabic').addEventListener('click',function(){setSiteLanguage('ar')});$('siteLangSudanese').addEventListener('click',function(){setSiteLanguage('sd')});
- [['entryLangEnglish','en'],['entryLangArabic','ar'],['entryLangSudanese','sd'],['welcomeLangEnglish','en'],['welcomeLangArabic','ar'],['welcomeLangSudanese','sd']].forEach(function(pair){var button=$(pair[0]);if(button)button.addEventListener('click',function(){setSiteLanguage(pair[1])})});
- function syncStartLanguageButtons(){[['entryLangEnglish','en'],['entryLangArabic','ar'],['entryLangSudanese','sd'],['welcomeLangEnglish','en'],['welcomeLangArabic','ar'],['welcomeLangSudanese','sd']].forEach(function(pair){var button=$(pair[0]);if(button)button.setAttribute('aria-pressed',siteLanguage===pair[1]?'true':'false')});var el=$('entryLanguageLabel');if(el)el.textContent=siteLanguage==='en'?'Choose your language':(siteLanguage==='sd'?'اختار لغة الموقع':'اختر لغة الموقع');var wl=$('welcomeLanguageLabel');if(wl)wl.textContent=siteLanguage==='en'?'Website language':(siteLanguage==='sd'?'لغة الموقع':'لغة الموقع')}
-
  var sparkLanguage='en';
  try{var savedSparkLanguage=localStorage.getItem(SPARK_LANGUAGE_KEY);sparkLanguage=(savedSparkLanguage==='sd'||savedSparkLanguage==='ar')?savedSparkLanguage:'en'}catch(e){}
  var sparkRenderToken=0;
